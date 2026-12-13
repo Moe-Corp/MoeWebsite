@@ -1,6 +1,6 @@
 ---
 title: "MoeLog 0.1 - Transcending Finality"
-description: "The first release of MoeLog: self-hosted error tracking with a sidecar that outlives your app. Node and Bun SDKs with zero dependencies, seven ways a process dies, a server on Postgres or SQLite, and releases that publish themselves with npm provenance."
+description: "The first release of MoeLog: self-hosted error tracking with a sidecar that outlives your app. Bun and Node SDKs with zero dependencies, seven ways a process dies, a server on Postgres or SQLite, and releases that publish themselves with npm provenance."
 date: 2026-12-12
 author: Sebastian Asprino
 cover: /blog/moelog-01/cover.png
@@ -18,7 +18,7 @@ The SDK, the sidecar, the server and the dashboard have worked end to end for a 
 
 - [The idea](#the-idea): a process can't report its own death
 - [Seven ways to die](#seven-ways-to-die), each with its own signal
-- [Node and Bun](#node-and-bun), two SDKs with zero dependencies
+- [Bun and Node](#bun-and-node), two SDKs with zero dependencies
 - [The server](#the-server), on Postgres or SQLite
 - [Releases that publish themselves](#releases-that-publish-themselves), with npm provenance
 - [Two licenses, no CLA](#two-licenses-no-cla)
@@ -44,8 +44,23 @@ A SIGKILL or the kernel's OOM killer does not run your handlers. An event loop t
 
 So MoeLog splits the work in two:
 
-```
-your app ──unix socket · NDJSON──▶ sidecar ──HTTPS──▶ MoeLog server
+```mermaid
+flowchart TB
+    subgraph APP["Your app · Bun or Node"]
+        CODE["your code"]
+        SDK["MoeLog SDK<br/>ring buffer + heartbeat"]
+    end
+    DISK[("crash marker<br/>on disk")]
+    SIDE["sidecar<br/>a separate process"]
+    SRV["MoeLog server"]
+
+    CODE -->|"error() log() event()"| SDK
+    SDK -->|"unix socket · NDJSON"| SIDE
+    SDK -.->|"written as the<br/>process dies"| DISK
+    DISK -.->|"read after the death"| SIDE
+    SIDE -->|"HTTPS, with queue and retries"| SRV
+
+    style SIDE fill:#FFE700,color:#2D2A29
 ```
 
 Your app does no networking. The SDK writes to a local socket and forgets. A **separate process**, the sidecar, persists, retries and uploads. When the app dies, the socket drops, and the sidecar reads the crash markers the SDK left on disk and classifies the death.
@@ -66,12 +81,12 @@ It costs almost nothing inside the app. Measured with the server switched off: e
 
 The three in bold are the ones no in-process SDK can report on its own. Warning about a blocked event loop would need the loop that is blocked; warning about a SIGKILL would need to be alive; warning that the app never started would need it to have started.
 
-Every one of them has a test that makes an app die that way, under Node and under Bun, against the built packages.
+Every one of them has a test that makes an app die that way, under Bun and under Node, against the built packages.
 
-## Node and Bun
+## Bun and Node
 
 ```ts
-import { init, log, error } from '@moecorp/moelog-node' // or '@moecorp/moelog-bun'
+import { init, log, error } from '@moecorp/moelog-bun' // or '@moecorp/moelog-node'
 
 init({ app: 'my-api', release: '1.4.2', env: 'production' })
 
@@ -88,12 +103,12 @@ The sidecar starts itself the first time, and shuts itself down 120 seconds afte
 |---|---|---|
 | `@moecorp/moelog-core` | ring buffer, scope, hooks, dedup, MLWP | 4.0 kB |
 | `@moecorp/moelog-sidecar` | the sidecar channel: protocol, transport, daemon, CLI | 3.9 kB + 4.5 kB daemon |
-| `@moecorp/moelog-node` | the Node layer | 0.95 kB |
 | `@moecorp/moelog-bun` | the Bun layer | 1.3 kB |
+| `@moecorp/moelog-node` | the Node layer | 0.95 kB |
 
 Zero third-party dependencies in the whole chain. Every package has a byte budget, and CI fails a pull request that goes over it.
 
-Node and Bun are separate packages because they behave differently at exactly the most delicate point. On Node, an unhandled promise rejection kills the process, so MoeLog does nothing and lets Node be Node: you get `app.fatal`. On Bun, the same rejection is printed and the process keeps running with exit code 0, so MoeLog registers the listener, because it is the only way to see it. A single package would have to lie to one of them.
+Bun and Node are separate packages because they behave differently at exactly the most delicate point. On Bun, an unhandled promise rejection is printed and the process keeps running with exit code 0, so MoeLog registers the listener, because it is the only way to see it. On Node, the same rejection kills the process, so MoeLog does nothing and lets Node be Node: you get `app.fatal`. A single package would have to lie to one of them.
 
 ## The server
 

@@ -1,4 +1,5 @@
 ---
+import { Rss } from "@lucide/astro";
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -21,7 +22,7 @@ const description = "Releases and notes from MoeLog: what changed, why, and what
           <div class="flex items-end justify-between gap-6 flex-wrap">
             <h1 class="font-headline-xl text-[44px] lg:text-[56px] leading-[1.05] font-bold text-on-surface tracking-tight">Blog.</h1>
             <a class="font-code-md text-code-md text-secondary hover:text-on-surface transition-colors inline-flex items-center gap-1" href="/rss.xml">
-              <span class="material-symbols-outlined text-[16px]">rss_feed</span><span>RSS</span>
+              <Rss size={16} class="shrink-0" /><span>RSS</span>
             </a>
           </div>
           <p class="font-body-lg text-body-lg text-secondary max-w-3xl leading-relaxed">{description} Every release is named after a song.</p>

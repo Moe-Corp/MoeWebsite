@@ -1,19 +1,33 @@
 ---
+import { Check, Copy, Pencil, Search } from "@lucide/astro";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
+import { Code } from "astro:components";
+import { moelogDark } from "../themes/moelog";
+
+// Highlighted with the MoeLog code colors; the copy button copies the same text.
+const initSnippet = `import { init } from '@moecorp/moelog-bun'; // or '@moecorp/moelog-node'
+
+init({
+  app: 'checkout-api',
+  release: '1.4.2',
+  env: 'production',
+  server: 'http://localhost:3000', // or MOELOG_SERVER
+  key: 'mlk_pub_dev',              // or MOELOG_KEY
+});`;
 ---
 
 <Layout title="MoeLog Documentation" description="Five minutes: install the SDK, run your app, kill it on purpose, and watch the alert arrive.">
   <Header currentPath="docs" />
   <main class="w-full pt-24 bg-surface min-h-[calc(100vh-6rem)]">
-    <div class="max-w-[1200px] mx-auto px-margin lg:px-gutter-desktop py-space-xl">
+    <div class="max-w-[1360px] mx-auto px-margin lg:px-gutter-desktop py-space-xl">
       <div class="flex flex-col w-full">
         <!-- Slim Docs Search Field -->
-        <div class="w-full pb-space-lg">
-          <div class="relative w-full max-w-[680px] ml-0 lg:ml-[264px]">
+        <div class="w-full pb-space-lg xl:grid xl:grid-cols-[240px_760px_220px] xl:justify-center xl:gap-space-lg">
+          <div class="relative w-full max-w-[760px] ml-0 lg:ml-[264px] xl:ml-0 xl:col-start-2">
             <div class="flex items-center justify-between w-full h-8 px-space-sm bg-surface-container-lowest rounded-[2px] shadow-sm">
               <div class="flex items-center gap-space-xs text-secondary">
-                <span class="material-symbols-outlined text-[16px]">search</span>
+                <Search size={16} class="shrink-0" />
                 <input class="bg-transparent text-on-surface font-body-md text-body-md placeholder:text-secondary focus:outline-none w-64" placeholder="Search the docs" type="text" />
               </div>
               <div class="flex items-center">
@@ -24,7 +38,7 @@ import Header from "../components/Header.astro";
         </div>
 
         <!-- Primary 3-Column Documentation Frame -->
-        <div class="w-full grid grid-cols-1 lg:grid-cols-[240px_1fr] xl:grid-cols-[240px_680px_200px] gap-space-lg items-start">
+        <div class="w-full grid grid-cols-1 lg:grid-cols-[240px_1fr] xl:grid-cols-[240px_760px_220px] xl:justify-center gap-space-lg items-start">
           <!-- LEFT COLUMN: Sticky Navigation Sidebar -->
           <aside class="w-full lg:w-[240px] sticky top-24 pr-space-md hidden lg:flex flex-col gap-space-md">
             <div class="flex flex-col">
@@ -41,9 +55,9 @@ import Header from "../components/Header.astro";
             <div class="flex flex-col">
               <span class="font-label-md text-label-md text-secondary tracking-[0.12em] uppercase mb-space-xs">SDK</span>
               <div class="flex flex-col">
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.js/tree/main/packages/node" rel="noopener noreferrer" target="_blank">Node</a>
                 <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.js/tree/main/packages/bun" rel="noopener noreferrer" target="_blank">Bun</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.js#why-node-and-bun-are-separate-packages" rel="noopener noreferrer" target="_blank">Node vs Bun</a>
+                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.js/tree/main/packages/node" rel="noopener noreferrer" target="_blank">Node</a>
+                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.js#why-node-and-bun-are-separate-packages" rel="noopener noreferrer" target="_blank">Bun vs Node</a>
               </div>
             </div>
             <div class="flex flex-col">
@@ -79,7 +93,7 @@ import Header from "../components/Header.astro";
           </aside>
 
           <!-- CENTRE COLUMN: Article -->
-          <article class="w-full max-w-[680px] flex flex-col gap-space-lg">
+          <article class="w-full max-w-[760px] flex flex-col gap-space-lg">
             <div class="flex flex-col gap-space-xs">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-space-xs font-code-md text-code-md text-secondary">
@@ -104,7 +118,7 @@ import Header from "../components/Header.astro";
               <div class="absolute left-0 top-0 bottom-0 w-1 bg-on-primary-container"></div>
               <div class="flex flex-col gap-1 pl-space-xs">
                 <span class="font-label-sm text-label-sm font-bold text-on-primary-container tracking-wider uppercase">HEADS UP</span>
-                <p class="font-body-md text-body-md text-on-surface">
+                <p class="font-body-lg text-body-lg text-on-surface">
                   MLWP v1 is not frozen. Until it is, a minor release can change the wire format, and your stored events may need a re-ingest.
                 </p>
               </div>
@@ -116,16 +130,16 @@ import Header from "../components/Header.astro";
               <div class="flex flex-col w-full bg-inverse-surface rounded-[2px] shadow-md overflow-hidden text-inverse-on-surface">
                 <div class="flex items-center justify-between px-space-md h-9 bg-inverse-surface">
                   <div class="flex items-center gap-space-sm" id="install-tabs">
-                    <button class="tab-btn font-label-md text-label-md uppercase font-bold text-primary-container" data-target="node" type="button">node</button>
-                    <button class="tab-btn font-label-md text-label-md uppercase text-secondary-fixed-dim hover:text-inverse-on-surface" data-target="bun" type="button">bun</button>
+                    <button class="tab-btn font-label-md text-label-md uppercase font-bold text-primary-container" data-target="bun" type="button">bun</button>
+                    <button class="tab-btn font-label-md text-label-md uppercase text-secondary-fixed-dim hover:text-inverse-on-surface" data-target="node" type="button">node</button>
                   </div>
                   <button class="flex items-center gap-1 text-secondary-fixed-dim hover:text-primary-container transition-colors" id="copy-install-btn" title="Copy to clipboard" type="button">
-                    <span class="material-symbols-outlined text-[15px]">content_copy</span>
+                    <Copy size={15} class="shrink-0" />
                     <span class="font-label-sm text-label-sm uppercase">copy</span>
                   </button>
                 </div>
-                <div class="p-space-md font-code-md text-code-md text-inverse-on-surface overflow-x-auto select-all" id="install-snippet">
-                  npm i @moecorp/moelog-node
+                <div class="p-space-md font-code-md text-[14px] leading-[1.65] text-inverse-on-surface overflow-x-auto select-all" id="install-snippet">
+                  bun add @moecorp/moelog-bun
                 </div>
               </div>
             </section>
@@ -135,21 +149,13 @@ import Header from "../components/Header.astro";
               <h2 class="font-headline-lg text-headline-lg text-on-surface">2. Initialise</h2>
               <div class="flex flex-col w-full bg-inverse-surface rounded-[2px] shadow-md overflow-hidden text-inverse-on-surface">
                 <div class="flex items-center justify-between px-space-md h-9 bg-inverse-surface">
-                  <span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">app.ts</span>
-                  <button class="flex items-center gap-1 text-secondary-fixed-dim hover:text-primary-container transition-colors" id="copy-init-btn" type="button">
-                    <span class="material-symbols-outlined text-[15px]">content_copy</span>
+                  <span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">index.ts</span>
+                  <button class="flex items-center gap-1 text-secondary-fixed-dim hover:text-primary-container transition-colors" id="copy-init-btn" data-copy={initSnippet} type="button">
+                    <Copy size={15} class="shrink-0" />
                     <span class="font-label-sm text-label-sm uppercase">copy</span>
                   </button>
                 </div>
-                <pre class="p-space-md font-code-md text-code-md text-inverse-on-surface overflow-x-auto leading-relaxed"><code><span class="text-secondary-fixed-dim">import</span> {"{"} init {"}"} <span class="text-secondary-fixed-dim">from</span> <span class="text-tertiary-container">'@moecorp/moelog-node'</span>; <span class="text-secondary-fixed-dim">// or '@moecorp/moelog-bun'</span>
-
-init({"{"}
-  app: <span class="text-tertiary-container">'checkout-api'</span>,
-  release: <span class="text-tertiary-container">'1.4.2'</span>,
-  env: <span class="text-tertiary-container">'production'</span>,
-  server: <span class="text-tertiary-container">'http://localhost:3000'</span>, <span class="text-secondary-fixed-dim">// or MOELOG_SERVER</span>
-  key: <span class="text-tertiary-container">'mlk_pub_dev'</span>,              <span class="text-secondary-fixed-dim">// or MOELOG_KEY</span>
-{"}"});</code></pre>
+                <div class="code-panel"><Code code={initSnippet} lang="ts" theme={moelogDark} /></div>
               </div>
             </section>
 
@@ -160,13 +166,13 @@ init({"{"}
                 <div class="flex items-center justify-between px-space-md h-9 bg-inverse-surface">
                   <span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">terminal</span>
                   <button class="flex items-center gap-1 text-secondary-fixed-dim hover:text-primary-container transition-colors" id="copy-sidecar-btn" type="button">
-                    <span class="material-symbols-outlined text-[15px]">content_copy</span>
+                    <Copy size={15} class="shrink-0" />
                     <span class="font-label-sm text-label-sm uppercase">copy</span>
                   </button>
                 </div>
-                <div class="p-space-md font-code-md text-code-md text-inverse-on-surface overflow-x-auto select-all">node app.js &amp;&amp; npx moelog status</div>
+                <div class="code-panel"><Code code="bun run index.ts && bunx moelog status" lang="sh" theme={moelogDark} /></div>
               </div>
-              <p class="font-body-md text-body-md text-secondary">There is nothing else to start: the first <code class="font-code-md text-code-md">init()</code> launches the sidecar detached, and it shuts itself down 120 seconds after the last client disconnects. <code class="font-code-md text-code-md">moelog status</code> shows it and its upload queue.</p>
+              <p class="font-body-lg text-body-lg text-secondary">There is nothing else to start: the first <code class="font-code-md text-code-md">init()</code> launches the sidecar detached, and it shuts itself down 120 seconds after the last client disconnects. <code class="font-code-md text-code-md">moelog status</code> shows it and its upload queue.</p>
             </section>
 
             <!-- STEP 4: Kill it on purpose -->
@@ -176,11 +182,11 @@ init({"{"}
                 <div class="flex items-center justify-between px-space-md h-9 bg-inverse-surface">
                   <span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">simulate crash</span>
                   <button class="flex items-center gap-1 text-secondary-fixed-dim hover:text-primary-container transition-colors" id="copy-kill-btn" type="button">
-                    <span class="material-symbols-outlined text-[15px]">content_copy</span>
+                    <Copy size={15} class="shrink-0" />
                     <span class="font-label-sm text-label-sm uppercase">copy</span>
                   </button>
                 </div>
-                <div class="p-space-md font-code-md text-code-md text-inverse-on-surface overflow-x-auto select-all">kill -9 $(pgrep -f my-app)</div>
+                <div class="code-panel"><Code code="kill -9 $(pgrep -f my-app)" lang="sh" theme={moelogDark} /></div>
               </div>
               <div class="w-full bg-surface-container-lowest rounded-[4px] shadow-sm overflow-hidden mt-space-xs">
                 <div class="p-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
@@ -196,7 +202,7 @@ init({"{"}
                   </div>
                 </div>
               </div>
-              <p class="font-body-md text-body-md text-secondary">What you should see in the dashboard, or in <code class="font-code-md text-code-md">npx moelog alerts</code>, a moment later.</p>
+              <p class="font-body-lg text-body-lg text-secondary">What you should see in the dashboard, or in <code class="font-code-md text-code-md">bunx moelog alerts</code>, a moment later.</p>
             </section>
 
             <!-- Vocabulary definition table -->
@@ -261,7 +267,7 @@ init({"{"}
               <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm font-code-md text-code-md text-secondary pt-space-xs">
                 <span>Updated for v0.1.0</span>
                 <a class="hover:text-on-surface transition-colors flex items-center gap-1" href="https://github.com/Moe-Corp/MoeWebsite/blob/main/src/pages/docs.astro" rel="noopener noreferrer" target="_blank">
-                  <span class="material-symbols-outlined text-[14px]">edit</span>
+                  <Pencil size={14} class="shrink-0" />
                   <span>Edit this page on GitHub</span>
                 </a>
               </div>
@@ -269,7 +275,7 @@ init({"{"}
           </article>
 
           <!-- RIGHT COLUMN: Sticky 'ON THIS PAGE' -->
-          <aside class="w-[200px] sticky top-24 pl-space-md hidden xl:flex flex-col gap-space-sm">
+          <aside class="w-[220px] sticky top-24 pl-space-md hidden xl:flex flex-col gap-space-sm">
             <span class="font-label-md text-label-md text-secondary tracking-[0.12em] uppercase">ON THIS PAGE</span>
             <nav class="flex flex-col" id="toc-nav">
               <a class="toc-link relative flex items-center h-7 pl-space-sm font-body-md text-body-md text-on-surface font-bold" href="#quickstart">
@@ -310,12 +316,13 @@ init({"{"}
       </div>
     </div>
   </footer>
+  <template id="check-icon"><Check size={15} class="shrink-0" /></template>
 </Layout>
 
 <script is:inline>
   const installSnippets = {
-    node: "npm i @moecorp/moelog-node",
-    bun: "bun add @moecorp/moelog-bun"
+    bun: "bun add @moecorp/moelog-bun",
+    node: "npm i @moecorp/moelog-node"
   };
 
   const snippetEl = document.getElementById("install-snippet");
@@ -343,7 +350,7 @@ init({"{"}
       const text = textExtractor();
       navigator.clipboard.writeText(text).then(() => {
         const original = btn.innerHTML;
-        btn.innerHTML = `<span class="material-symbols-outlined text-[15px]">check</span><span class="font-label-sm text-label-sm uppercase text-primary-container">COPIED</span>`;
+        btn.innerHTML = `${document.getElementById("check-icon").innerHTML}<span class="font-label-sm text-label-sm uppercase text-primary-container">COPIED</span>`;
         setTimeout(() => {
           btn.innerHTML = original;
         }, 1800);
@@ -354,9 +361,8 @@ init({"{"}
   attachCopy("copy-install-btn", () => (snippetEl ? snippetEl.innerText.trim() : ""));
   attachCopy(
     "copy-init-btn",
-    () =>
-      `import { init } from '@moecorp/moelog-node';\n\ninit({\n  app: 'checkout-api',\n  release: '1.4.2',\n  env: 'production',\n  server: 'http://localhost:3000',\n  key: 'mlk_pub_dev',\n});`
+    () => document.getElementById("copy-init-btn").dataset.copy
   );
-  attachCopy("copy-sidecar-btn", () => "node app.js && npx moelog status");
+  attachCopy("copy-sidecar-btn", () => "bun run index.ts && bunx moelog status");
   attachCopy("copy-kill-btn", () => "kill -9 $(pgrep -f my-app)");
 </script>
