@@ -101,7 +101,7 @@ import Footer from "../components/Footer.astro";
             <div class="mt-6 inline-flex items-center justify-between gap-3 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-[2px] font-code-md text-code-md max-w-md w-full border border-inverse-surface cursor-pointer select-none transition-all hover:border-outline focus:outline-none focus:ring-1 focus:ring-primary-container" id="terminal-command-container" onclick="triggerTestEvent()" role="button" tabindex="0">
               <div class="flex items-center gap-2 overflow-x-auto">
                 <span class="text-primary-container select-none">$</span>
-                <code class="text-inverse-on-surface tracking-tight" id="terminal-command">npx moelog status</code>
+                <code class="text-inverse-on-surface tracking-tight" id="terminal-command">bunx moelog status</code>
               </div>
               <button aria-label="Copy shell command" class="text-secondary-fixed-dim hover:text-inverse-on-surface p-1 rounded transition-colors flex items-center" id="copy-btn" onclick="event.stopPropagation(); triggerTestEvent(true);" type="button">
                 <Copy size={16} class="shrink-0" id="copy-icon" /><Check size={16} class="shrink-0 hidden" id="check-icon" />
@@ -182,7 +182,7 @@ import Footer from "../components/Footer.astro";
 <script is:inline>
   let isSimulating = false;
   function triggerTestEvent(isExplicitCopy) {
-    navigator.clipboard.writeText("npx moelog status");
+    navigator.clipboard.writeText("bunx moelog status");
     const copyLabel = document.getElementById("copy-label");
     const copyIcon = document.getElementById("copy-icon");
     const checkIcon = document.getElementById("check-icon");

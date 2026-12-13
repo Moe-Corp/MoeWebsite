@@ -49,14 +49,16 @@ const toc = headings.filter((h) => h.depth === 2);
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <Header currentPath="blog" />
   <main class="w-full pt-24 bg-surface">
-    <div class="w-full flex justify-center px-4 md:px-gutter-desktop py-space-xl">
-      <div class="w-full max-w-[1200px] flex gap-12 items-start">
-        <article class="w-full max-w-[720px] mx-auto xl:mx-0 flex flex-col gap-8">
+    <div class="w-full px-4 md:px-gutter-desktop py-space-xl">
+      <!-- The article sits in the centre of the page, under the header; the
+           table of contents uses the right margin instead of pushing it left. -->
+      <div class="mx-auto w-full max-w-[1440px] grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,760px)_minmax(0,1fr)] gap-x-12 items-start">
+        <article class="xl:col-start-2 w-full max-w-[760px] mx-auto flex flex-col gap-8">
           <header class="flex flex-col gap-4">
             <div class="flex items-center gap-space-xs font-code-md text-code-md text-secondary">
               <a class="hover:text-on-surface transition-colors" href="/blog">Blog</a><span>/</span><span class="text-on-surface">{post.id}</span>
             </div>
-            <h1 class="font-headline-xl text-[36px] lg:text-[48px] leading-[1.1] font-bold text-on-surface tracking-tight">{title}</h1>
+            <h1 class="font-headline-xl text-[34px] lg:text-[44px] leading-[1.15] font-bold text-on-surface tracking-tight text-balance">{title}</h1>
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-code-md text-code-md text-secondary">
               <time datetime={isoDate(date)}>{formatDate(date)}</time>
               <span aria-hidden="true">·</span>
@@ -96,7 +98,7 @@ const toc = headings.filter((h) => h.depth === 2);
         </article>
 
         {toc.length > 2 && (
-          <aside class="w-[220px] sticky top-28 hidden xl:flex flex-col gap-space-sm shrink-0">
+          <aside class="xl:col-start-3 w-[240px] sticky top-28 hidden xl:flex flex-col gap-space-sm">
             <span class="font-label-md text-label-md text-secondary tracking-[0.12em] uppercase">On this page</span>
             <nav class="flex flex-col border-l border-surface-container-highest">
               {toc.map((h) => (

@@ -232,11 +232,15 @@
 .prose-moelog {
   color: var(--color-on-surface);
   font-family: var(--font-body-lg);
-  font-size: 17px;
-  line-height: 1.7;
+  font-size: 18px;
+  line-height: 1.75;
 }
 .prose-moelog > * + * {
-  margin-top: 1.1em;
+  margin-top: 1.15em;
+}
+.prose-moelog p,
+.prose-moelog li {
+  text-wrap: pretty;
 }
 .prose-moelog h2,
 .prose-moelog h3 {
@@ -309,12 +313,27 @@
 /* Code blocks: Shiki colours the tokens; the panel is the brand charcoal in both themes. */
 .prose-moelog pre {
   font-family: var(--font-code-md);
-  font-size: 13px;
-  line-height: 1.6;
-  padding: 1rem 1.25rem;
+  font-size: 14px;
+  line-height: 1.65;
+  padding: 1.1rem 1.35rem;
   border-radius: 2px;
   overflow-x: auto;
   background-color: #2d2a29 !important;
+}
+/* Mermaid diagrams, rendered to SVG at build time (src/lib/remark-mermaid.mjs). */
+.prose-moelog .mermaid-diagram {
+  margin-block: 1.75em;
+  padding: 1rem;
+  border: 1px solid var(--color-surface-container-highest);
+  border-radius: 2px;
+  background: var(--color-surface-container-lowest);
+  overflow-x: auto;
+}
+.prose-moelog .mermaid-diagram svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
 }
 .prose-moelog table {
   width: 100%;

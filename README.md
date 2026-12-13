@@ -28,5 +28,13 @@ The post shows up on `/blog`, in `/rss.xml` (full text) and in `/sitemap.xml` wi
 change. Every page gets a canonical URL, Open Graph and Twitter card tags, and posts also get
 `BlogPosting` structured data.
 
+Diagrams go in a ` ```mermaid ` fence, like the ones in the MoeLog.js and MoeLog.server READMEs.
+They are drawn as SVG when the site builds, with
+[beautiful-mermaid](https://github.com/lukilabs/beautiful-mermaid), so the page loads no
+JavaScript for them, and they take the site's colors in light and dark mode. Prefer
+`flowchart TB` over `LR`: the column is 760 px wide. Flowcharts, sequence, state, class and ER
+diagrams are supported. If you change `src/lib/remark-mermaid.mjs`, delete `node_modules/.astro`
+before building, or Astro reuses the diagrams it already rendered.
+
 ## Stargazers over time
 [![Stargazers over time](https://starchart.cc/Moe-Corp/MoeWebsite.svg?variant=adaptive)](https://starchart.cc/Moe-Corp/MoeWebsite)

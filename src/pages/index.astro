@@ -49,8 +49,8 @@ import Footer from "../components/Footer.astro";
               <div class="rounded-[2px] bg-[#2D2A29] border border-charcoal p-4 text-[#FFFFFF] flex flex-col gap-3">
                 <div class="flex items-center justify-between border-b border-white/10 pb-2">
                   <div class="flex items-center gap-4 font-label-md text-label-md text-[#8B8C8C]" id="install-runtime-tabs">
-                    <button class="text-[#FFE700] border-b-2 border-[#FFE700] pb-1 font-bold" onclick="selectRuntime('node', this)" type="button">node</button>
-                    <button class="hover:text-white pb-1" onclick="selectRuntime('bun', this)" type="button">bun</button>
+                    <button class="text-[#FFE700] border-b-2 border-[#FFE700] pb-1 font-bold" onclick="selectRuntime('bun', this)" type="button">bun</button>
+                    <button class="hover:text-white pb-1" onclick="selectRuntime('node', this)" type="button">node</button>
                   </div>
                   <button class="font-code-md text-code-md text-[#8B8C8C] hover:text-[#FFE700] flex items-center gap-1 transition-all active:scale-95 py-0.5 px-1.5 rounded" id="copy-btn" onclick="copyInstallCmd()" type="button">
                     <Copy size={14} class="shrink-0" id="copy-icon" /><Check size={14} class="shrink-0 hidden" id="check-icon" />
@@ -58,8 +58,8 @@ import Footer from "../components/Footer.astro";
                   </button>
                 </div>
                 <div class="font-code-md text-code-md tracking-tight overflow-x-auto text-[#FFFFFF] py-1 flex items-center justify-between">
-                  <span id="install-command"><span class="text-[#FFE700]">$</span> npm i @moecorp/moelog-node</span>
-                  <span class="font-label-sm text-[10px] text-[#8B8C8C] shrink-0 ml-2">+0.95 kB on the core</span>
+                  <span id="install-command"><span class="text-[#FFE700]">$</span> bun add @moecorp/moelog-bun</span>
+                  <span class="font-label-sm text-[10px] text-[#8B8C8C] shrink-0 ml-2">+1.3 kB on the core</span>
                 </div>
               </div>
               <!-- Buttons -->
@@ -89,7 +89,7 @@ import Footer from "../components/Footer.astro";
                 <div class="p-4 font-code-md text-[13px] leading-relaxed text-[#FFFFFF] overflow-x-auto font-mono min-h-[160px] flex flex-col justify-between" id="terminal-log-content">
                   <div id="ndjson-trace">
                     <div>{"{"}<span class="text-[#85D2E5]">"type"</span>:<span class="text-[#FFE700]">"app.crashed"</span>,<span class="text-[#85D2E5]">"app"</span>:<span class="text-[#cbc5c3]">"checkout-api"</span>,</div>
-                    <div class="pl-2"><span class="text-[#85D2E5]">"runtime"</span>:<span class="text-[#cbc5c3]">"node@22.3.0"</span>,<span class="text-[#85D2E5]">"release"</span>:<span class="text-[#cbc5c3]">"1.4.2"</span>,</div>
+                    <div class="pl-2"><span class="text-[#85D2E5]">"runtime"</span>:<span class="text-[#cbc5c3]">"bun@1.4.4"</span>,<span class="text-[#85D2E5]">"release"</span>:<span class="text-[#cbc5c3]">"1.4.2"</span>,</div>
                     <div class="pl-2"><span class="text-[#85D2E5]">"pid"</span>:<span class="text-[#cbc5c3]">48211</span>,<span class="text-[#85D2E5]">"signal"</span>:<span class="text-[#FFE700]">"SIGKILL"</span>,</div>
                     <div class="pl-2"><span class="text-[#85D2E5]">"last_heartbeat_ms_ago"</span>:<span class="text-[#cbc5c3]">1840</span>,</div>
                     <div class="pl-2"><span class="text-[#85D2E5]">"fingerprint"</span>:<span class="text-[#85D2E5]">"a7f3c901"</span>{"}"}</div>
@@ -112,7 +112,7 @@ import Footer from "../components/Footer.astro";
             <div class="py-3 px-2 font-code-md text-code-md text-ink font-medium tracking-tight">4 kB core, gzip</div>
             <div class="py-3 px-2 font-code-md text-code-md text-ink font-medium tracking-tight">4 packages on npm</div>
             <div class="py-3 px-2 font-code-md text-code-md text-ink font-medium tracking-tight">Apache-2.0 SDK · AGPL server</div>
-            <div class="py-3 px-2 col-span-2 md:col-span-1 font-code-md text-code-md text-ink font-medium tracking-tight">Node · Bun · Docker</div>
+            <div class="py-3 px-2 col-span-2 md:col-span-1 font-code-md text-code-md text-ink font-medium tracking-tight">Bun · Node · Docker</div>
           </div>
         </section>
 
@@ -317,15 +317,15 @@ import Footer from "../components/Footer.astro";
                   <td class="py-2 px-4 text-right"><span class="inline-block px-2.5 py-0.5 rounded-full bg-[#A4CF58] text-charcoal font-label-sm text-label-sm uppercase font-bold tracking-wider">shipped</span></td>
                 </tr>
                 <tr class="table-row-hover hover:bg-[#FFE700]/[0.08] transition-colors h-11">
-                  <td class="py-2 px-4 font-code-md text-code-md text-ink font-bold">@moecorp/moelog-node</td>
-                  <td class="py-2 px-4 text-ink">What Node does differently</td>
-                  <td class="py-2 px-4 font-code-md text-code-md text-ink text-right font-medium">0.95 kB</td>
-                  <td class="py-2 px-4 text-right"><span class="inline-block px-2.5 py-0.5 rounded-full bg-[#A4CF58] text-charcoal font-label-sm text-label-sm uppercase font-bold tracking-wider">shipped</span></td>
-                </tr>
-                <tr class="table-row-hover hover:bg-[#FFE700]/[0.08] transition-colors h-11">
                   <td class="py-2 px-4 font-code-md text-code-md text-ink font-bold">@moecorp/moelog-bun</td>
                   <td class="py-2 px-4 text-ink">What Bun does differently</td>
                   <td class="py-2 px-4 font-code-md text-code-md text-ink text-right font-medium">1.3 kB</td>
+                  <td class="py-2 px-4 text-right"><span class="inline-block px-2.5 py-0.5 rounded-full bg-[#A4CF58] text-charcoal font-label-sm text-label-sm uppercase font-bold tracking-wider">shipped</span></td>
+                </tr>
+                <tr class="table-row-hover hover:bg-[#FFE700]/[0.08] transition-colors h-11">
+                  <td class="py-2 px-4 font-code-md text-code-md text-ink font-bold">@moecorp/moelog-node</td>
+                  <td class="py-2 px-4 text-ink">What Node does differently</td>
+                  <td class="py-2 px-4 font-code-md text-code-md text-ink text-right font-medium">0.95 kB</td>
                   <td class="py-2 px-4 text-right"><span class="inline-block px-2.5 py-0.5 rounded-full bg-[#A4CF58] text-charcoal font-label-sm text-label-sm uppercase font-bold tracking-wider">shipped</span></td>
                 </tr>
                 <tr class="table-row-hover hover:bg-[#FFE700]/[0.08] transition-colors h-11">
@@ -508,7 +508,7 @@ import Footer from "../components/Footer.astro";
                   <span class="w-2 h-2 rounded-full bg-[#A4CF58] anim-live-dot"></span>
                   <span class="font-headline-sm text-headline-sm text-ink font-bold">Works today</span>
                 </div>
-                <p class="font-body-md text-body-md text-ink leading-relaxed">Node and Bun SDKs · the sidecar and all seven failure modes · ingest API · live dashboard · alerts · issue grouping by fingerprint · Postgres and SQLite</p>
+                <p class="font-body-md text-body-md text-ink leading-relaxed">Bun and Node SDKs · the sidecar and all seven failure modes · ingest API · live dashboard · alerts · issue grouping by fingerprint · Postgres and SQLite</p>
               </div>
               <div class="flex flex-col space-y-2">
                 <div class="flex items-center gap-2 mb-1">
@@ -615,7 +615,7 @@ import Footer from "../components/Footer.astro";
 
 <script is:inline>
   const traces = [
-    { type: "app.crashed", app: "checkout-api", runtime: "node@22.3.0", release: "1.4.2", pid: 48211, signal: "SIGKILL", heartbeat: 1840, fingerprint: "a7f3c901" },
+    { type: "app.crashed", app: "checkout-api", runtime: "bun@1.4.4", release: "1.4.2", pid: 48211, signal: "SIGKILL", heartbeat: 1840, fingerprint: "a7f3c901" },
     { type: "app.fatal", app: "auth-service", runtime: "node@22.3.0", release: "2.1.0", pid: 39120, signal: "SIGABRT", heartbeat: 410, fingerprint: "c8e2194b" },
     { type: "app.blocked", app: "worker-queue", runtime: "bun@1.1.20", release: "1.0.8", pid: 51094, signal: "EVENT_LOOP_STALL", heartbeat: 6240, fingerprint: "e102f98a" },
     { type: "app.recovered", app: "worker-queue", runtime: "bun@1.1.20", release: "1.0.8", pid: 51094, signal: "STALL_CLEARED", heartbeat: 24, fingerprint: "e102f98a" }
@@ -675,11 +675,11 @@ import Footer from "../components/Footer.astro";
   }
 
   const runtimeCommands = {
-    node: { cmd: "npm i @moecorp/moelog-node", size: "+0.95 kB on the core" },
-    bun: { cmd: "bun add @moecorp/moelog-bun", size: "+1.3 kB on the core" }
+    bun: { cmd: "bun add @moecorp/moelog-bun", size: "+1.3 kB on the core" },
+    node: { cmd: "npm i @moecorp/moelog-node", size: "+0.95 kB on the core" }
   };
 
-  let activeRuntime = "node";
+  let activeRuntime = "bun";
 
   function selectRuntime(runtime, btn) {
     activeRuntime = runtime;
@@ -692,7 +692,7 @@ import Footer from "../components/Footer.astro";
     }
     btn.className = "text-[#FFE700] border-b-2 border-[#FFE700] pb-1 font-bold";
 
-    const info = runtimeCommands[runtime] || runtimeCommands.node;
+    const info = runtimeCommands[runtime] || runtimeCommands.bun;
     const cmdSpan = document.getElementById("install-command");
     if (cmdSpan) {
       cmdSpan.innerHTML = `<span class="text-[#FFE700]">$</span> ${info.cmd}`;
@@ -702,7 +702,7 @@ import Footer from "../components/Footer.astro";
   }
 
   function copyInstallCmd() {
-    const current = runtimeCommands[activeRuntime] || runtimeCommands.node;
+    const current = runtimeCommands[activeRuntime] || runtimeCommands.bun;
     navigator.clipboard.writeText(current.cmd).then(() => {
       const btn = document.getElementById("copy-btn");
       const icon = document.getElementById("copy-icon");

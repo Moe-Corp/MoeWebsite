@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
+import remarkMermaid from './src/lib/remark-mermaid.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -9,6 +10,8 @@ export default defineConfig({
   markdown: {
     // Its comments stay readable on the charcoal code panels (github-dark's do not).
     shikiConfig: { theme: 'github-dark-default' },
+    // ```mermaid fences become inline SVG before Shiki sees them.
+    remarkPlugins: [remarkMermaid],
   },
   vite: {
     plugins: [tailwindcss()]
