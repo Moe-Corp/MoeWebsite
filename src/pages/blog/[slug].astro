@@ -1,0 +1,112 @@
+---
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { formatDate, getPosts, isoDate } from "../../lib/blog";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, description, date, updated, author, cover, coverAlt, song } = post.data;
+
+const site = Astro.site ?? new URL("https://moelog.moecorp.org");
+const url = new URL(`/blog/${post.id}`, site).href;
+
+// Structured data, so search engines show it as an article with its date and author.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  datePublished: date.toISOString(),
+  dateModified: (updated ?? date).toISOString(),
+  author: { "@type": "Person", name: author },
+  publisher: { "@type": "Organization", name: "Moe Corp", url: "https://moecorp.org" },
+  mainEntityOfPage: url,
+  url,
+  inLanguage: "en",
+  ...(cover ? { image: new URL(cover, site).href } : {}),
+  keywords: post.data.tags,
+};
+const toc = headings.filter((h) => h.depth === 2);
+---
+
+<Layout
+  title={title.includes("MoeLog") ? title : `${title} — MoeLog`}
+  description={description}
+  image={cover}
+  imageAlt={coverAlt}
+  type="article"
+  publishedTime={date}
+  modifiedTime={updated}
+  author={author}
+>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header currentPath="blog" />
+  <main class="w-full pt-24 bg-surface">
+    <div class="w-full flex justify-center px-4 md:px-gutter-desktop py-space-xl">
+      <div class="w-full max-w-[1200px] flex gap-12 items-start">
+        <article class="w-full max-w-[720px] mx-auto xl:mx-0 flex flex-col gap-8">
+          <header class="flex flex-col gap-4">
+            <div class="flex items-center gap-space-xs font-code-md text-code-md text-secondary">
+              <a class="hover:text-on-surface transition-colors" href="/blog">Blog</a><span>/</span><span class="text-on-surface">{post.id}</span>
+            </div>
+            <h1 class="font-headline-xl text-[36px] lg:text-[48px] leading-[1.1] font-bold text-on-surface tracking-tight">{title}</h1>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-code-md text-code-md text-secondary">
+              <time datetime={isoDate(date)}>{formatDate(date)}</time>
+              <span aria-hidden="true">·</span>
+              <span>{author}</span>
+              {song && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <a class="hover:text-on-surface transition-colors underline decoration-primary-container decoration-2 underline-offset-4" href={song.url} rel="noopener noreferrer" target="_blank">♪ {song.title} · {song.artist}</a>
+                </>
+              )}
+            </div>
+          </header>
+
+          {cover && (
+            <img
+              class="w-full h-auto rounded-[2px] border border-surface-container-highest"
+              src={cover}
+              alt={coverAlt ?? ""}
+              width="1200"
+              height="630"
+              loading="eager"
+              decoding="async"
+            />
+          )}
+
+          <div class="prose-moelog">
+            <Content />
+          </div>
+
+          <footer class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-surface-container-highest pt-6 font-code-md text-code-md text-secondary">
+            <a class="hover:text-on-surface transition-colors" href="/blog">← All posts</a>
+            <div class="flex items-center gap-6">
+              <a class="hover:text-on-surface transition-colors" href="/rss.xml">RSS</a>
+              <a class="hover:text-on-surface transition-colors" href={`https://github.com/Moe-Corp/MoeWebsite/blob/main/src/content/blog/${post.id}.md`} rel="noopener noreferrer" target="_blank">Edit on GitHub</a>
+            </div>
+          </footer>
+        </article>
+
+        {toc.length > 2 && (
+          <aside class="w-[220px] sticky top-28 hidden xl:flex flex-col gap-space-sm shrink-0">
+            <span class="font-label-md text-label-md text-secondary tracking-[0.12em] uppercase">On this page</span>
+            <nav class="flex flex-col border-l border-surface-container-highest">
+              {toc.map((h) => (
+                <a class="pl-space-sm py-1 font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href={`#${h.slug}`}>{h.text}</a>
+              ))}
+            </nav>
+          </aside>
+        )}
+      </div>
+    </div>
+    <Footer />
+  </main>
+</Layout>

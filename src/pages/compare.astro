@@ -42,13 +42,6 @@ import Footer from "../components/Footer.astro";
                 </thead>
                 <tbody class="divide-y divide-surface-container-highest font-body-md text-body-md text-on-surface">
                   <tr class="hover:bg-primary-container/5 transition-colors">
-                    <td class="p-space-md font-headline-sm text-headline-sm text-on-surface">Browser SDK size, gzip</td>
-                    <td class="p-space-md bg-primary-container/20 font-code-md text-code-md font-bold text-on-surface">1.5–3 kB</td>
-                    <td class="p-space-md font-code-md text-code-md text-secondary">25–90 kB</td>
-                    <td class="p-space-md font-code-md text-code-md text-secondary">25–90 kB</td>
-                    <td class="p-space-md font-code-md text-code-md text-secondary">~40 kB</td>
-                  </tr>
-                  <tr class="hover:bg-primary-container/5 transition-colors">
                     <td class="p-space-md font-headline-sm text-headline-sm text-on-surface">Runtime dependencies</td>
                     <td class="p-space-md bg-primary-container/20 font-code-md text-code-md font-bold text-on-surface">0</td>
                     <td class="p-space-md font-body-md text-body-md text-secondary">many</td>
@@ -85,7 +78,7 @@ import Footer from "../components/Footer.astro";
                   </tr>
                   <tr class="hover:bg-primary-container/5 transition-colors">
                     <td class="p-space-md font-headline-sm text-headline-sm text-on-surface">Self-host footprint</td>
-                    <td class="p-space-md bg-primary-container/20 font-code-md text-code-md font-bold text-on-surface">Node + Postgres</td>
+                    <td class="p-space-md bg-primary-container/20 font-code-md text-code-md font-bold text-on-surface">Docker: API, dashboard, Postgres</td>
                     <td class="p-space-md font-body-md text-body-md text-secondary">~10 services</td>
                     <td class="p-space-md font-body-md text-body-md text-secondary">~10 services</td>
                     <td class="p-space-md font-body-md text-body-md text-secondary">ClickHouse + 4 containers</td>
@@ -113,14 +106,14 @@ import Footer from "../components/Footer.astro";
                   </tr>
                   <tr class="hover:bg-primary-container/5 transition-colors">
                     <td class="p-space-md font-headline-sm text-headline-sm text-on-surface">License</td>
-                    <td class="p-space-md bg-primary-container/20 font-code-md text-code-md font-bold text-on-surface">AGPL-3.0</td>
+                    <td class="p-space-md bg-primary-container/20 font-code-md text-code-md font-bold text-on-surface">Apache-2.0 SDK · AGPL-3.0 server</td>
                     <td class="p-space-md font-code-md text-code-md text-secondary">BSL / FSL</td>
                     <td class="p-space-md font-code-md text-code-md text-secondary">BSL / FSL</td>
                     <td class="p-space-md font-code-md text-code-md text-secondary">Apache-2.0</td>
                   </tr>
                   <tr class="hover:bg-primary-container/5 transition-colors">
                     <td class="p-space-md font-headline-sm text-headline-sm text-on-surface">Maturity</td>
-                    <td class="p-space-md bg-primary-container/20 font-body-md text-body-md text-on-surface italic">alpha, one author</td>
+                    <td class="p-space-md bg-primary-container/20 font-body-md text-body-md text-on-surface italic">0.1, one author</td>
                     <td class="p-space-md font-body-md text-body-md text-secondary">a decade, a team</td>
                     <td class="p-space-md font-body-md text-body-md text-secondary">a decade, a team</td>
                     <td class="p-space-md font-body-md text-body-md text-secondary">mature, a team</td>
@@ -145,7 +138,7 @@ import Footer from "../components/Footer.astro";
                   </div>
                   <div class="font-headline-xl text-[40px] leading-tight text-on-surface">Free</div>
                   <p class="font-body-md text-body-md text-on-surface leading-relaxed">
-                    Forever, for any use, commercial included, as long as you comply with the AGPL. No event caps, no seat counts, no telemetry back to us.
+                    Forever, for any use, commercial included. No event caps, no seat counts, no telemetry back to us.
                   </p>
                 </div>
                 <div class="pt-space-xl">
@@ -157,28 +150,35 @@ import Footer from "../components/Footer.astro";
               <div class="bg-surface-container-lowest p-space-xl flex flex-col justify-between shadow-sm">
                 <div class="flex flex-col gap-space-md">
                   <div class="flex items-center justify-between">
-                    <h3 class="font-headline-md text-headline-md text-on-surface">Commercial license</h3>
-                    <span class="px-space-sm py-0.5 bg-surface-container-highest text-secondary font-label-sm text-label-sm uppercase">Proprietary bypass</span>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Contributing</h3>
+                    <span class="px-space-sm py-0.5 bg-surface-container-highest text-secondary font-label-sm text-label-sm uppercase">No CLA</span>
                   </div>
-                  <div class="font-headline-xl text-[40px] leading-tight text-on-surface">Negotiated</div>
+                  <div class="font-headline-xl text-[40px] leading-tight text-on-surface">Yours</div>
                   <p class="font-body-md text-body-md text-secondary leading-relaxed">
-                    For companies that cannot ship their modifications or cannot offer an AGPL service. Dual licensing, one copyright holder, a CLA from every contributor. Not a product yet; talk to us.
+                    There is no CLA to sign. A pull request is licensed under the license of the repository it goes to, and you keep the copyright of what you write. That also means no dual licensing: nobody holds all the copyright to sell the same code twice.
                   </p>
                 </div>
                 <div class="pt-space-xl">
-                  <button class="w-full py-2.5 px-space-md bg-surface-container-lowest text-on-surface font-headline-sm text-headline-sm hover:bg-surface-container-high transition-colors" type="button">
-                    Get in touch
-                  </button>
+                  <a class="w-full py-2.5 px-space-md bg-surface-container-high text-on-surface font-headline-sm text-headline-sm hover:bg-surface-container-highest transition-colors flex items-center justify-center" href="https://github.com/Moe-Corp/.github/blob/main/CONTRIBUTING.md" rel="noopener noreferrer" target="_blank">
+                    Read CONTRIBUTING.md
+                  </a>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- SECTION 4: WHAT THE AGPL ACTUALLY MEANS -->
-          <section class="flex flex-col gap-space-md">
-            <h2 class="font-headline-lg text-headline-lg text-on-surface">What the AGPL actually means</h2>
+          <!-- SECTION 4: LICENSES -->
+          <section id="licenses" class="flex flex-col gap-space-md scroll-mt-28">
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">Two licenses, and what they mean</h2>
+            <p class="font-body-md text-body-md text-on-surface max-w-4xl leading-relaxed">
+              The SDKs that go inside your application are <span class="font-bold">Apache-2.0</span>. The server, the ingest API and the dashboard, is <span class="font-bold">AGPL-3.0</span>. The AGPL never reaches your code: installing <code class="font-code-md text-code-md">@moecorp/moelog-node</code> in a closed-source app is fine.
+            </p>
             <div class="bg-surface-container-lowest shadow-sm overflow-hidden">
               <div class="divide-y divide-surface-container-highest font-body-md text-body-md">
+                <div class="p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-sm hover:bg-surface-container-low transition-colors">
+                  <span class="font-headline-sm text-headline-sm text-on-surface">Install the SDK in a closed-source app</span>
+                  <span class="font-body-md text-body-md text-secondary md:text-right">Fine. Apache-2.0 asks only to keep the notice</span>
+                </div>
                 <div class="p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-sm hover:bg-surface-container-low transition-colors">
                   <span class="font-headline-sm text-headline-sm text-on-surface">Use it, self-host it, modify it for yourself</span>
                   <span class="font-body-md text-body-md text-secondary md:text-right">Free, no conditions</span>
@@ -198,7 +198,7 @@ import Footer from "../components/Footer.astro";
               </div>
             </div>
             <p class="font-code-md text-code-md text-secondary leading-relaxed pt-space-xs">
-              AGPL-3.0-only, the FSF text, unmodified. We used to have a custom license with royalty clauses. We dropped it: a license nobody has seen has to go through a legal department, and that kills adoption before the software gets to prove anything.
+              The rows below the first one are about the server: AGPL-3.0-only, the FSF text, unmodified. We used to have a custom license with royalty clauses. We dropped it: a license nobody has seen has to go through a legal department, and that kills adoption before the software gets to prove anything.
             </p>
           </section>
 
@@ -209,14 +209,14 @@ import Footer from "../components/Footer.astro";
               <div class="h-px flex-1 bg-surface-container-highest"></div>
             </div>
             <p class="font-body-md text-body-md text-on-surface max-w-4xl leading-relaxed">
-              The wire protocol is versioned, specified outside the JavaScript SDK, and shipped with a conformance suite in plain JSON. The ports to Python, Go, Rust and the JVM implement the spec; they do not translate the JavaScript.
+              The wire protocol, MLWP, is versioned and specified outside the JavaScript SDK. v1 is not frozen yet. Once it is, it ships with a conformance suite in plain JSON, and the ports to Python, Go, Rust and the JVM will implement the spec instead of translating the JavaScript.
             </p>
             <div class="bg-surface-container-lowest p-space-xl flex flex-col items-center justify-center shadow-sm relative overflow-hidden">
               <div class="w-full max-w-2xl flex flex-col items-center gap-8">
-                <div class="px-8 py-3 bg-[#187384] text-surface-container-lowest font-headline-md text-headline-md tracking-wider flex items-center gap-space-sm">
+                <div class="px-8 py-3 bg-[#187384] text-white font-headline-md text-headline-md tracking-wider flex items-center gap-space-sm">
                   <span class="font-label-sm text-label-sm opacity-75">SPEC //</span>
                   <span>MoeLog.spec</span>
-                  <span class="font-label-sm text-label-sm bg-surface-container-lowest text-[#187384] px-1.5 py-0.5 ml-2">v1.0</span>
+                  <span class="font-label-sm text-label-sm bg-white text-[#187384] px-1.5 py-0.5 ml-2">v1 draft</span>
                 </div>
                 <svg class="w-full h-12 text-outline-variant stroke-current" fill="none" preserveAspectRatio="none" viewBox="0 0 600 48">
                   <path d="M 300 0 L 300 16 M 300 16 L 50 48 M 300 16 L 150 48 M 300 16 L 250 48 M 300 16 L 350 48 M 300 16 L 450 48 M 300 16 L 550 48" stroke-dasharray="4 4" stroke-width="1.5"></path>
@@ -231,9 +231,9 @@ import Footer from "../components/Footer.astro";
                 </div>
               </div>
               <div class="w-full flex items-center justify-between pt-8 text-secondary font-label-sm text-label-sm">
-                <span>SUITE: JSON-TEST-RUNNER</span>
-                <span>FORMAT: MLWP / UNIFIED-WIRE-V1</span>
-                <span>VERIFIED: STRICT DETERMINISTIC</span>
+                <span>SUITE: JSON, PLANNED</span>
+                <span>FORMAT: MLWP V1</span>
+                <span>STATUS: NOT FROZEN</span>
               </div>
             </div>
           </section>
@@ -255,7 +255,7 @@ import Footer from "../components/Footer.astro";
             </div>
             <div class="relative z-10 flex flex-col sm:flex-row gap-space-md shrink-0">
               <a class="px-space-lg py-3 bg-inverse-surface text-inverse-on-surface font-headline-sm text-headline-sm hover:bg-secondary transition-colors flex items-center justify-center" href="/docs">Read the quickstart</a>
-              <a class="px-space-lg py-3 bg-transparent text-on-primary-fixed font-headline-sm text-headline-sm hover:bg-primary-fixed-dim transition-colors flex items-center justify-center" href="https://github.com/Moe-Corp" rel="noopener noreferrer" target="_blank">Star it on GitHub</a>
+              <a class="px-space-lg py-3 bg-transparent text-on-primary-fixed font-headline-sm text-headline-sm hover:bg-primary-fixed-dim transition-colors flex items-center justify-center" href="https://github.com/Moe-Corp/MoeLog.js" rel="noopener noreferrer" target="_blank">Star it on GitHub</a>
             </div>
           </section>
         </div>

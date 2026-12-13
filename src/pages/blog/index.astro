@@ -1,0 +1,52 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { formatDate, getPosts, isoDate } from "../../lib/blog";
+
+const posts = await getPosts();
+const description = "Releases and notes from MoeLog: what changed, why, and what it costs.";
+---
+
+<Layout title="Blog — MoeLog" description={description}>
+  <Header currentPath="blog" />
+  <main class="w-full pt-24 bg-surface">
+    <div class="w-full flex justify-center px-4 md:px-gutter-desktop py-space-xl">
+      <div class="w-full max-w-[1200px] flex flex-col gap-12">
+        <section class="flex flex-col gap-space-sm pt-4 border-b border-surface-container-highest pb-10">
+          <div class="flex items-center gap-space-sm">
+            <span class="inline-block w-2.5 h-2.5 bg-primary-container"></span>
+            <span class="font-label-md text-label-md text-secondary tracking-widest uppercase">記録 · Blog</span>
+          </div>
+          <div class="flex items-end justify-between gap-6 flex-wrap">
+            <h1 class="font-headline-xl text-[44px] lg:text-[56px] leading-[1.05] font-bold text-on-surface tracking-tight">Blog.</h1>
+            <a class="font-code-md text-code-md text-secondary hover:text-on-surface transition-colors inline-flex items-center gap-1" href="/rss.xml">
+              <span class="material-symbols-outlined text-[16px]">rss_feed</span><span>RSS</span>
+            </a>
+          </div>
+          <p class="font-body-lg text-body-lg text-secondary max-w-3xl leading-relaxed">{description} Every release is named after a song.</p>
+        </section>
+
+        <section class="flex flex-col divide-y divide-surface-container-highest">
+          {posts.map((post) => (
+            <a class="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-8 first:pt-0" href={`/blog/${post.id}`}>
+              <div class="md:col-span-3 flex flex-col gap-1">
+                <time class="font-code-md text-code-md text-secondary" datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+                {post.data.song && (
+                  <span class="font-label-md text-label-md text-secondary">♪ {post.data.song.title} · {post.data.song.artist}</span>
+                )}
+              </div>
+              <div class="md:col-span-9 flex flex-col gap-3">
+                <h2 class="font-headline-lg text-[28px] leading-[1.2] font-bold text-on-surface tracking-tight group-hover:underline decoration-primary-container decoration-4 underline-offset-4">{post.data.title}</h2>
+                <p class="font-body-lg text-body-lg text-secondary leading-relaxed max-w-3xl">{post.data.description}</p>
+                <span class="font-code-md text-code-md text-on-surface font-bold inline-flex items-center gap-1">Read it <span class="transition-transform group-hover:translate-x-1">→</span></span>
+              </div>
+            </a>
+          ))}
+          {posts.length === 0 && <p class="font-body-lg text-body-lg text-secondary py-8">Nothing here yet.</p>}
+        </section>
+      </div>
+    </div>
+    <Footer />
+  </main>
+</Layout>

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: follows the class the theme toggle in Header.astro sets on <html>, not the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Colors — Technical Editorial Observability design system */
   --color-tertiary: #006878;
@@ -49,6 +52,16 @@
   --color-surface-container-high: #e8e8e8;
   --color-secondary-container: #e8e1df;
   --color-surface-container-lowest: #ffffff;
+
+  /* Brand tokens for the pages that use the manual's hex values directly.
+     ink, paper, rule and accent-ink swap in dark mode; charcoal does not,
+     because it sits on yellow and green chips that stay light in both. */
+  --color-ink: #2d2a29;
+  --color-charcoal: #2d2a29;
+  --color-paper: #ffffff;
+  --color-rule: #bfbfc0;
+  --color-muted: #8b8c8c;
+  --color-accent-ink: #6a5f00;
 
   /* Border radius */
   --radius-DEFAULT: 0.125rem;
@@ -172,23 +185,173 @@
 }
 
 /*
-  The Stitch design only defines one (light) palette — there is no real dark
-  theme in DESIGN.md or any page's inline tailwind config. The toggle wired in
-  Header.astro just needs to not look broken when clicked, so this swaps the
-  handful of surface/on-surface tokens that matter most for legibility whenever
-  the inline script in Header.astro adds `dark` to <html>.
+  Dark theme. The Stitch design only defined a light palette, so this one is
+  built from the brand manual: warm charcoal surfaces, the manual's grays for
+  secondary text, and yellow for accents. Every token a page uses for text or
+  surfaces has a dark value here; the charcoal blocks (code, terminal, footer)
+  keep their color and read as raised panels on the darker page.
 */
 :root.dark {
-  --color-surface: #2f3131;
-  --color-surface-container-lowest: #1a1c1c;
-  --color-surface-container-low: #232525;
-  --color-surface-container: #2a2c2c;
-  --color-surface-container-high: #333535;
-  --color-surface-container-highest: #3d3f3f;
+  color-scheme: dark;
+
+  --color-background: #1e1c1b;
+  --color-surface: #1e1c1b;
+  --color-surface-bright: #2a2726;
+  --color-surface-dim: #1a1817;
+  --color-surface-container-lowest: #262322;
+  --color-surface-container-low: #2a2726;
+  --color-surface-container: #2f2c2b;
+  --color-surface-container-high: #363231;
+  --color-surface-container-highest: #403c3b;
+  --color-surface-variant: #403c3b;
+
+  --color-on-background: #f1f1f0;
   --color-on-surface: #f1f1f0;
   --color-on-surface-variant: #cdc7aa;
-  --color-inverse-surface: #f9f9f9;
-  --color-inverse-on-surface: #1a1c1c;
-  --color-background: #2f3131;
-  --color-on-background: #f1f1f0;
+
+  --color-primary: #ffe700;
+  --color-on-primary: #201c00;
+  --color-secondary: #bfbfc0;
+  --color-on-secondary-container: #bfbfc0;
+  --color-secondary-container: #403c3b;
+  --color-tertiary: #85d2e5;
+  --color-on-primary-container: #ffe700;
+  --color-error: #ffb4ab;
+  --color-outline: #8b8c8c;
+  --color-outline-variant: #4a4645;
+
+  /* The inverse surface stays dark: pages use it for code blocks and the
+     version banner, which are meant to look like a terminal in both themes. */
+  --color-inverse-surface: #2d2a29;
+  --color-inverse-on-surface: #f1f1f0;
+
+  --color-ink: #f1f1f0;
+  --color-paper: #262322;
+  --color-rule: #4a4645;
+  --color-accent-ink: #ffe700;
+}
+
+/*
+  Blog posts. Markdown arrives as plain HTML, so it is styled here instead of
+  with utility classes: the same type scale and tokens as the rest of the site,
+  readable in both themes.
+*/
+.prose-moelog {
+  color: var(--color-on-surface);
+  font-family: var(--font-body-lg);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.prose-moelog > * + * {
+  margin-top: 1.1em;
+}
+.prose-moelog h2,
+.prose-moelog h3 {
+  font-family: var(--font-headline-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  scroll-margin-top: 7rem;
+}
+.prose-moelog h2 {
+  font-size: 26px;
+  margin-top: 2.2em;
+  padding-top: 1.1em;
+  border-top: 1px solid var(--color-surface-container-highest);
+}
+.prose-moelog h3 {
+  font-size: 19px;
+  margin-top: 1.8em;
+}
+.prose-moelog a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary-container);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.prose-moelog a:hover {
+  background: color-mix(in oklab, var(--color-primary-container) 25%, transparent);
+}
+.prose-moelog strong {
+  font-weight: 600;
+}
+.prose-moelog ul,
+.prose-moelog ol {
+  padding-left: 1.4em;
+}
+.prose-moelog ul {
+  list-style: square;
+}
+.prose-moelog ol {
+  list-style: decimal;
+}
+.prose-moelog li + li {
+  margin-top: 0.35em;
+}
+.prose-moelog li::marker {
+  color: var(--color-secondary);
+}
+.prose-moelog hr {
+  border: 0;
+  border-top: 1px solid var(--color-surface-container-highest);
+  margin: 2.2em 0;
+}
+.prose-moelog blockquote {
+  border-left: 3px solid var(--color-primary-container);
+  padding-left: 1em;
+  color: var(--color-secondary);
+}
+.prose-moelog small {
+  display: block;
+  font-size: 14px;
+  color: var(--color-secondary);
+}
+.prose-moelog :not(pre) > code {
+  font-family: var(--font-code-md);
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border-radius: 2px;
+  background: var(--color-surface-container-high);
+}
+/* Code blocks: Shiki colours the tokens; the panel is the brand charcoal in both themes. */
+.prose-moelog pre {
+  font-family: var(--font-code-md);
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 1rem 1.25rem;
+  border-radius: 2px;
+  overflow-x: auto;
+  background-color: #2d2a29 !important;
+}
+.prose-moelog table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  display: block;
+  overflow-x: auto;
+}
+.prose-moelog th {
+  text-align: left;
+  font-family: var(--font-label-md);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  border-bottom: 2px solid var(--color-on-surface);
+}
+.prose-moelog th,
+.prose-moelog td {
+  padding: 0.6em 0.9em 0.6em 0;
+  vertical-align: top;
+}
+.prose-moelog td {
+  border-bottom: 1px solid var(--color-surface-container-highest);
+}
+.prose-moelog td code {
+  white-space: nowrap;
+}
+.prose-moelog img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 2px;
 }
