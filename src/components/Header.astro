@@ -1,18 +1,20 @@
 ---
 import isotipo from "../image/brand/isotipo.svg";
+import isotipoNegativo from "../image/brand/isotipo-negativo.svg";
 
 interface Props {
-  currentPath?: "project" | "compare" | "docs";
+  currentPath?: "project" | "compare" | "docs" | "blog";
 }
 
 const { currentPath } = Astro.props;
 
 const navLinks = [
   { key: "docs", label: "Docs", href: "/docs" },
-  { key: "packages", label: "Packages", href: "#" },
-  { key: "self-host", label: "Self-host", href: "#" },
+  { key: "packages", label: "Packages", href: "https://www.npmjs.com/org/moecorp" },
+  { key: "self-host", label: "Self-host", href: "https://github.com/Moe-Corp/MoeLog.server#getting-started" },
   { key: "compare", label: "Compare", href: "/compare" },
   { key: "project", label: "Project", href: "/project" },
+  { key: "blog", label: "Blog", href: "/blog" },
 ] as const;
 
 const activeClasses =
@@ -24,7 +26,8 @@ const inactiveClasses =
 <header class="fixed top-0 left-0 right-0 z-50 w-full bg-surface-container-lowest border-b border-surface-container-highest">
   <div class="h-16 w-full px-4 md:px-6 flex items-center justify-between gap-2">
     <div class="flex items-center gap-space-sm min-w-0">
-      <img alt="Moe Corp Logo Mark" class="h-8 w-auto object-contain shrink-0" src={isotipo.src} width={isotipo.width} height={isotipo.height} />
+      <img alt="Moe Corp Logo Mark" class="h-8 w-auto object-contain shrink-0 dark:hidden" src={isotipo.src} width={isotipo.width} height={isotipo.height} />
+      <img alt="Moe Corp Logo Mark" class="h-8 w-auto object-contain shrink-0 hidden dark:block" src={isotipoNegativo.src} width={isotipoNegativo.width} height={isotipoNegativo.height} />
       <span class="font-headline-md text-headline-md tracking-tight text-on-surface truncate">MoeLog</span>
       <div class="hidden sm:block h-4 w-px bg-surface-container-highest shrink-0"></div>
       <span class="hidden sm:inline font-label-md text-label-md text-secondary uppercase whitespace-nowrap">by Moe Corp</span>
@@ -35,6 +38,7 @@ const inactiveClasses =
           class={link.key === currentPath ? activeClasses : inactiveClasses}
           href={link.href}
           aria-current={link.key === currentPath ? "page" : undefined}
+          {...(link.href.startsWith("http") ? { rel: "noopener noreferrer", target: "_blank" } : {})}
         >
           {link.label}
         </a>
@@ -44,23 +48,20 @@ const inactiveClasses =
       <button id="theme-toggle" aria-label="Toggle System Theme" class="hidden sm:flex w-8 h-8 items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
         <span class="material-symbols-outlined text-[20px]">contrast</span>
       </button>
-      <a class="hidden sm:flex items-center gap-space-xs px-space-sm py-1 border border-surface-container-highest rounded-lg font-code-md text-code-md text-on-surface hover:bg-surface-container transition-colors" href="#">
+      <a class="hidden sm:flex items-center gap-space-xs px-space-sm py-1 border border-surface-container-highest rounded-lg font-code-md text-code-md text-on-surface hover:bg-surface-container transition-colors" href="https://github.com/Moe-Corp/MoeLog.js" rel="noopener noreferrer" target="_blank">
         <span class="material-symbols-outlined text-[16px]">star</span>
-        <span>★ 0</span>
+        <span>GitHub</span>
       </a>
       <a class="px-space-sm md:px-space-md py-1.5 bg-primary-container text-on-primary-fixed font-headline-sm text-headline-sm rounded-lg border border-on-surface hover:bg-primary-fixed-dim transition-transform active:translate-x-px active:translate-y-px whitespace-nowrap" href="/docs">
         Quickstart
       </a>
-      <div class="hidden sm:flex w-8 h-8 rounded-full bg-primary items-center justify-center shrink-0">
-        <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
-      </div>
       <button id="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden w-8 h-8 flex items-center justify-center text-on-surface shrink-0" type="button">
         <span class="material-symbols-outlined text-[22px]">menu</span>
       </button>
     </div>
   </div>
   <div class="h-8 w-full bg-inverse-surface flex items-center justify-center px-4 overflow-hidden">
-    <p class="font-code-md text-code-md text-inverse-on-surface text-center tracking-tight truncate">v0.0.2-alpha — MLWP v1 is not frozen yet. Run it on your own things first.</p>
+    <p class="font-code-md text-code-md text-inverse-on-surface text-center tracking-tight truncate">v0.1.0 — MLWP v1 is not frozen yet. Run it on your own things first.</p>
   </div>
   <nav id="mobile-menu" class="hidden flex-col bg-surface-container-lowest border-b border-surface-container-highest md:!hidden">
     {navLinks.map((link) => (
@@ -77,9 +78,9 @@ const inactiveClasses =
         <span class="material-symbols-outlined text-[20px]">contrast</span>
         <span class="font-label-md text-label-md">Theme</span>
       </button>
-      <a class="flex items-center gap-space-xs px-space-sm py-1 border border-surface-container-highest rounded-lg font-code-md text-code-md text-on-surface" href="#">
+      <a class="flex items-center gap-space-xs px-space-sm py-1 border border-surface-container-highest rounded-lg font-code-md text-code-md text-on-surface" href="https://github.com/Moe-Corp/MoeLog.js" rel="noopener noreferrer" target="_blank">
         <span class="material-symbols-outlined text-[16px]">star</span>
-        <span>★ 0</span>
+        <span>GitHub</span>
       </a>
     </div>
   </nav>

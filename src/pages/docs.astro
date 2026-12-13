@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 ---
 
-<Layout title="MoeLog Documentation" description="Five minutes: install the SDK, start the sidecar, kill your app on purpose, and watch the alert arrive.">
+<Layout title="MoeLog Documentation" description="Five minutes: install the SDK, run your app, kill it on purpose, and watch the alert arrive.">
   <Header currentPath="docs" />
   <main class="w-full pt-24 bg-surface min-h-[calc(100vh-6rem)]">
     <div class="max-w-[1200px] mx-auto px-margin lg:px-gutter-desktop py-space-xl">
@@ -34,55 +34,46 @@ import Header from "../components/Header.astro";
                   <span class="absolute left-0 top-0 bottom-0 w-[3px] bg-primary-container"></span>
                   Quickstart
                 </a>
-                <a class="flex items-center h-8 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Concepts</a>
-                <a class="flex items-center h-8 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Your first alert</a>
+                <a class="flex items-center h-8 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#vocabulary">Concepts</a>
+                <a class="flex items-center h-8 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#step-kill">Your first alert</a>
               </div>
             </div>
             <div class="flex flex-col">
               <span class="font-label-md text-label-md text-secondary tracking-[0.12em] uppercase mb-space-xs">SDK</span>
               <div class="flex flex-col">
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Node</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Bun</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Deno</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Browser</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Edge</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">React</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Next.js</a>
+                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.js/tree/main/packages/node" rel="noopener noreferrer" target="_blank">Node</a>
+                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.js/tree/main/packages/bun" rel="noopener noreferrer" target="_blank">Bun</a>
+                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.js#why-node-and-bun-are-separate-packages" rel="noopener noreferrer" target="_blank">Node vs Bun</a>
               </div>
             </div>
             <div class="flex flex-col">
               <span class="font-label-md text-label-md text-secondary tracking-[0.12em] uppercase mb-space-xs">SIDECAR</span>
               <div class="flex flex-col">
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">How it works</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Configuration</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">The seven failure modes</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">CLI</a>
+                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.js#the-idea-in-one-sentence" rel="noopener noreferrer" target="_blank">How it works</a>
+                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.js#common-options" rel="noopener noreferrer" target="_blank">Configuration</a>
+                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.js#what-it-detects" rel="noopener noreferrer" target="_blank">The seven failure modes</a>
+                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.js#cli" rel="noopener noreferrer" target="_blank">CLI</a>
               </div>
             </div>
             <div class="flex flex-col">
               <span class="font-label-md text-label-md text-secondary tracking-[0.12em] uppercase mb-space-xs">SERVER</span>
               <div class="flex flex-col">
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Self-hosting</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Ingest keys</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Retention</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Alert channels</a>
+                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.server#getting-started" rel="noopener noreferrer" target="_blank">Self-hosting</a>
+                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.server#api" rel="noopener noreferrer" target="_blank">API</a>
+                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.server#what-is-missing-before-this-leaves-your-machine" rel="noopener noreferrer" target="_blank">What is missing</a>
               </div>
             </div>
             <div class="flex flex-col">
               <span class="font-label-md text-label-md text-secondary tracking-[0.12em] uppercase mb-space-xs">PROTOCOL</span>
               <div class="flex flex-col">
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">MLWP v1</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Envelope</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Fingerprints</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Conformance suite</a>
+                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.js/blob/main/packages/sidecar/src/protocol.ts" rel="noopener noreferrer" target="_blank">MLWP v1 (draft)</a>
               </div>
             </div>
             <div class="flex flex-col pb-space-xl">
               <span class="font-label-md text-label-md text-secondary tracking-[0.12em] uppercase mb-space-xs">REFERENCE</span>
               <div class="flex flex-col">
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">API</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Configuration options</a>
-                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="#">Changelog</a>
+                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.js/blob/main/CHANGELOG.md" rel="noopener noreferrer" target="_blank">Changelog</a>
+                <a class="flex items-center h-7 pl-space-sm pr-space-xs font-body-md text-body-md text-secondary hover:text-on-surface transition-colors" href="https://github.com/Moe-Corp/MoeLog.js/releases" rel="noopener noreferrer" target="_blank">Releases</a>
               </div>
             </div>
           </aside>
@@ -96,7 +87,7 @@ import Header from "../components/Header.astro";
                 </div>
                 <div class="flex items-center gap-1.5 bg-primary-container px-2 py-0.5 rounded-full text-on-primary-fixed shadow-sm">
                   <span class="font-label-sm text-label-sm font-bold">印</span>
-                  <span class="font-label-sm text-label-sm tracking-tight font-bold">v0.0.2-alpha</span>
+                  <span class="font-label-sm text-label-sm tracking-tight font-bold">v0.1.0</span>
                 </div>
               </div>
               <div class="flex items-baseline justify-between pt-space-xs">
@@ -104,7 +95,7 @@ import Header from "../components/Header.astro";
                 <span class="font-label-md text-label-md text-secondary uppercase tracking-widest hidden sm:inline">仕様 · SPECIFICATION</span>
               </div>
               <p class="font-body-lg text-body-lg text-on-surface pt-space-xs">
-                Five minutes: install the SDK, start the sidecar, kill your app on purpose, and watch the alert arrive.
+                Five minutes: install the SDK, run your app, kill it on purpose, and watch the alert arrive.
               </p>
             </div>
 
@@ -114,7 +105,7 @@ import Header from "../components/Header.astro";
               <div class="flex flex-col gap-1 pl-space-xs">
                 <span class="font-label-sm text-label-sm font-bold text-on-primary-container tracking-wider uppercase">HEADS UP</span>
                 <p class="font-body-md text-body-md text-on-surface">
-                  MLWP v1 is not frozen. Between alpha releases, the wire format can change and your stored events may need a re-ingest.
+                  MLWP v1 is not frozen. Until it is, a minor release can change the wire format, and your stored events may need a re-ingest.
                 </p>
               </div>
             </div>
@@ -127,7 +118,6 @@ import Header from "../components/Header.astro";
                   <div class="flex items-center gap-space-sm" id="install-tabs">
                     <button class="tab-btn font-label-md text-label-md uppercase font-bold text-primary-container" data-target="node" type="button">node</button>
                     <button class="tab-btn font-label-md text-label-md uppercase text-secondary-fixed-dim hover:text-inverse-on-surface" data-target="bun" type="button">bun</button>
-                    <button class="tab-btn font-label-md text-label-md uppercase text-secondary-fixed-dim hover:text-inverse-on-surface" data-target="deno" type="button">deno</button>
                   </div>
                   <button class="flex items-center gap-1 text-secondary-fixed-dim hover:text-primary-container transition-colors" id="copy-install-btn" title="Copy to clipboard" type="button">
                     <span class="material-symbols-outlined text-[15px]">content_copy</span>
@@ -135,7 +125,7 @@ import Header from "../components/Header.astro";
                   </button>
                 </div>
                 <div class="p-space-md font-code-md text-code-md text-inverse-on-surface overflow-x-auto select-all" id="install-snippet">
-                  npm i @moecorp/moelog-node @moecorp/moelog-sidecar
+                  npm i @moecorp/moelog-node
                 </div>
               </div>
             </section>
@@ -151,22 +141,21 @@ import Header from "../components/Header.astro";
                     <span class="font-label-sm text-label-sm uppercase">copy</span>
                   </button>
                 </div>
-                <pre class="p-space-md font-code-md text-code-md text-inverse-on-surface overflow-x-auto leading-relaxed"><code><span class="text-secondary-fixed-dim">import</span> {"{"} init {"}"} <span class="text-secondary-fixed-dim">from</span> <span class="text-tertiary-container">'@moecorp/moelog-node'</span>;
+                <pre class="p-space-md font-code-md text-code-md text-inverse-on-surface overflow-x-auto leading-relaxed"><code><span class="text-secondary-fixed-dim">import</span> {"{"} init {"}"} <span class="text-secondary-fixed-dim">from</span> <span class="text-tertiary-container">'@moecorp/moelog-node'</span>; <span class="text-secondary-fixed-dim">// or '@moecorp/moelog-bun'</span>
 
 init({"{"}
   app: <span class="text-tertiary-container">'checkout-api'</span>,
   release: <span class="text-tertiary-container">'1.4.2'</span>,
-  environment: process.env.NODE_ENV ?? <span class="text-tertiary-container">'production'</span>,
-  sidecar: {"{"}
-    socketPath: <span class="text-tertiary-container">'/var/run/moelog.sock'</span>,
-  {"}"},
+  env: <span class="text-tertiary-container">'production'</span>,
+  server: <span class="text-tertiary-container">'http://localhost:3000'</span>, <span class="text-secondary-fixed-dim">// or MOELOG_SERVER</span>
+  key: <span class="text-tertiary-container">'mlk_pub_dev'</span>,              <span class="text-secondary-fixed-dim">// or MOELOG_KEY</span>
 {"}"});</code></pre>
               </div>
             </section>
 
             <!-- STEP 3: Start the sidecar -->
             <section class="flex flex-col gap-space-sm pt-space-xs" id="step-sidecar">
-              <h2 class="font-headline-lg text-headline-lg text-on-surface">3. Start the sidecar</h2>
+              <h2 class="font-headline-lg text-headline-lg text-on-surface">3. Run your app</h2>
               <div class="flex flex-col w-full bg-inverse-surface rounded-[2px] shadow-md overflow-hidden text-inverse-on-surface">
                 <div class="flex items-center justify-between px-space-md h-9 bg-inverse-surface">
                   <span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">terminal</span>
@@ -175,9 +164,9 @@ init({"{"}
                     <span class="font-label-sm text-label-sm uppercase">copy</span>
                   </button>
                 </div>
-                <div class="p-space-md font-code-md text-code-md text-inverse-on-surface overflow-x-auto select-all">npx moelog-sidecar --daemon</div>
+                <div class="p-space-md font-code-md text-code-md text-inverse-on-surface overflow-x-auto select-all">node app.js &amp;&amp; npx moelog status</div>
               </div>
-              <p class="font-body-md text-body-md text-secondary">It launches detached, and it shuts itself down 120 seconds after the last client disconnects.</p>
+              <p class="font-body-md text-body-md text-secondary">There is nothing else to start: the first <code class="font-code-md text-code-md">init()</code> launches the sidecar detached, and it shuts itself down 120 seconds after the last client disconnects. <code class="font-code-md text-code-md">moelog status</code> shows it and its upload queue.</p>
             </section>
 
             <!-- STEP 4: Kill it on purpose -->
@@ -207,7 +196,7 @@ init({"{"}
                   </div>
                 </div>
               </div>
-              <p class="font-body-md text-body-md text-secondary">What you should see, about a second later.</p>
+              <p class="font-body-md text-body-md text-secondary">What you should see in the dashboard, or in <code class="font-code-md text-code-md">npx moelog alerts</code>, a moment later.</p>
             </section>
 
             <!-- Vocabulary definition table -->
@@ -260,18 +249,18 @@ init({"{"}
             <!-- Prev / Next Cards & Metadata Footer -->
             <div class="flex flex-col gap-space-lg pt-space-lg">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
-                <a class="flex flex-col p-space-md bg-surface-container-lowest rounded-[4px] shadow-sm hover:bg-surface-container-low transition-colors group" href="#">
+                <a class="flex flex-col p-space-md bg-surface-container-lowest rounded-[4px] shadow-sm hover:bg-surface-container-low transition-colors group" href="#vocabulary">
                   <span class="font-label-sm text-label-sm text-secondary uppercase">Previous</span>
                   <span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">← Concepts</span>
                 </a>
-                <a class="flex flex-col p-space-md bg-surface-container-lowest rounded-[4px] shadow-sm hover:bg-surface-container-low transition-colors text-left sm:text-right group" href="#">
+                <a class="flex flex-col p-space-md bg-surface-container-lowest rounded-[4px] shadow-sm hover:bg-surface-container-low transition-colors text-left sm:text-right group" href="/blog/moelog-01">
                   <span class="font-label-sm text-label-sm text-secondary uppercase">Next</span>
-                  <span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Your first alert →</span>
+                  <span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">What is in 0.1 →</span>
                 </a>
               </div>
               <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm font-code-md text-code-md text-secondary pt-space-xs">
-                <span>Last updated 2 days ago</span>
-                <a class="hover:text-on-surface transition-colors flex items-center gap-1" href="#">
+                <span>Updated for v0.1.0</span>
+                <a class="hover:text-on-surface transition-colors flex items-center gap-1" href="https://github.com/Moe-Corp/MoeWebsite/blob/main/src/pages/docs.astro" rel="noopener noreferrer" target="_blank">
                   <span class="material-symbols-outlined text-[14px]">edit</span>
                   <span>Edit this page on GitHub</span>
                 </a>
@@ -299,30 +288,25 @@ init({"{"}
     </div>
   </main>
 
-  <!-- Docs page keeps its own distinct footer (JIS/telemetry styled), not the shared brand Footer -->
+  <!-- Docs page keeps its own compact footer, not the shared brand Footer -->
   <footer class="w-full bg-inverse-surface text-inverse-on-surface border-t-2 border-inverse-surface mt-space-xl">
     <div class="max-w-[1200px] mx-auto px-margin lg:px-gutter-desktop py-space-xl">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg pb-space-lg border-b border-outline/30">
         <div class="flex items-center gap-space-sm">
           <span class="font-headline-md text-headline-md tracking-tight uppercase text-inverse-on-surface">MoeLog</span>
-          <span class="font-label-sm text-label-sm text-primary-container border border-primary-container px-1 py-0.5">生 LIVE TELEMETRY</span>
-          <span class="font-label-md text-label-md text-secondary-fixed-dim">/ SPEC MLWP-01</span>
+          <span class="font-label-sm text-label-sm text-primary-container border border-primary-container px-1 py-0.5">v0.1.0</span>
+          <span class="font-label-md text-label-md text-secondary-fixed-dim">/ MLWP v1, not frozen</span>
         </div>
         <div class="flex flex-wrap items-center gap-space-lg font-code-md text-code-md text-secondary-fixed-dim">
-          <a class="hover:text-primary-container transition-colors" href="#">ARCH</a>
-          <a class="hover:text-primary-container transition-colors" href="#">TELEMETRY</a>
-          <a class="hover:text-primary-container transition-colors" href="#">HANKO-VERIFY</a>
-          <a class="hover:text-primary-container transition-colors" href="#">RELEASES</a>
-          <a class="hover:text-primary-container transition-colors" href="#">SYSTEM STATS</a>
+          <a class="hover:text-primary-container transition-colors" href="https://github.com/Moe-Corp/MoeLog.js" rel="noopener noreferrer" target="_blank">GITHUB</a>
+          <a class="hover:text-primary-container transition-colors" href="https://github.com/Moe-Corp/MoeLog.js/releases" rel="noopener noreferrer" target="_blank">RELEASES</a>
+          <a class="hover:text-primary-container transition-colors" href="https://www.npmjs.com/org/moecorp" rel="noopener noreferrer" target="_blank">NPM</a>
+          <a class="hover:text-primary-container transition-colors" href="/blog">BLOG</a>
         </div>
       </div>
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md pt-space-lg font-code-md text-code-md text-secondary-fixed-dim">
-        <p>© 2025 Moe Corp. Japanese Industrial Telemetry &amp; Editorial Standards.</p>
-        <div class="flex items-center gap-space-md">
-          <span class="text-secondary-fixed-dim">JIS-Z8301 COMPLIANT</span>
-          <span class="h-3 w-px bg-outline/40"></span>
-          <span class="text-primary-container font-headline-sm text-headline-sm">印 済</span>
-        </div>
+        <p>© 2026 Moe Corp. SDK Apache-2.0 · server AGPL-3.0.</p>
+        <span class="text-primary-container font-headline-sm text-headline-sm">可観測性</span>
       </div>
     </div>
   </footer>
@@ -330,9 +314,8 @@ init({"{"}
 
 <script is:inline>
   const installSnippets = {
-    node: "npm i @moecorp/moelog-node @moecorp/moelog-sidecar",
-    bun: "bun add @moecorp/moelog-node @moecorp/moelog-sidecar",
-    deno: "deno add npm:@moecorp/moelog-node npm:@moecorp/moelog-sidecar"
+    node: "npm i @moecorp/moelog-node",
+    bun: "bun add @moecorp/moelog-bun"
   };
 
   const snippetEl = document.getElementById("install-snippet");
@@ -372,8 +355,8 @@ init({"{"}
   attachCopy(
     "copy-init-btn",
     () =>
-      `import { init } from '@moecorp/moelog-node';\n\ninit({\n  app: 'checkout-api',\n  release: '1.4.2',\n  environment: process.env.NODE_ENV ?? 'production',\n  sidecar: {\n    socketPath: '/var/run/moelog.sock',\n  },\n});`
+      `import { init } from '@moecorp/moelog-node';\n\ninit({\n  app: 'checkout-api',\n  release: '1.4.2',\n  env: 'production',\n  server: 'http://localhost:3000',\n  key: 'mlk_pub_dev',\n});`
   );
-  attachCopy("copy-sidecar-btn", () => "npx moelog-sidecar --daemon");
+  attachCopy("copy-sidecar-btn", () => "node app.js && npx moelog status");
   attachCopy("copy-kill-btn", () => "kill -9 $(pgrep -f my-app)");
 </script>

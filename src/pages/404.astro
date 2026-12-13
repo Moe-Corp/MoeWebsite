@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
-import isotipoNegativo from "../image/brand/isotipo-negativo.svg";
+import Footer from "../components/Footer.astro";
 ---
 
 <Layout title="MoeLog — Nothing is listening on this route." description="The page is gone, renamed, or never existed. Unlike your production process, it did not leave a crash marker.">
@@ -43,7 +43,7 @@ import isotipoNegativo from "../image/brand/isotipo-negativo.svg";
             </svg>
           </div>
           <div class="relative inline-flex items-center gap-2 mb-3 overflow-hidden px-2 py-0.5 rounded-[2px]">
-            <span class="inline-flex items-center justify-center px-2 py-0.5 bg-inverse-surface text-surface-container-lowest font-headline-sm text-headline-sm tracking-[0.14em] rounded-[2px]">404</span>
+            <span class="inline-flex items-center justify-center px-2 py-0.5 bg-inverse-surface text-inverse-on-surface font-headline-sm text-headline-sm tracking-[0.14em] rounded-[2px]">404</span>
             <span class="font-code-md text-code-md text-secondary tracking-widest uppercase">NOT_FOUND // PORT UNBOUND</span>
             <div class="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-primary-container/25 to-transparent anim-scanline"></div>
           </div>
@@ -95,16 +95,16 @@ import isotipoNegativo from "../image/brand/isotipo-negativo.svg";
             </div>
             <p class="font-headline-sm text-headline-sm text-secondary uppercase tracking-[0.18em]" id="dashboard-title-label">NO EVENTS YET</p>
             <p class="font-body-md text-body-md text-on-surface max-w-md mx-auto mt-2 leading-relaxed">
-              Your sidecar is connected and nothing has broken. Send a test event to make sure the pipe works.
+              Your sidecar is connected and nothing has broken. Check that it is up and its upload queue is empty.
             </p>
             <div class="mt-6 inline-flex items-center justify-between gap-3 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-[2px] font-code-md text-code-md max-w-md w-full border border-inverse-surface cursor-pointer select-none transition-all hover:border-outline focus:outline-none focus:ring-1 focus:ring-primary-container" id="terminal-command-container" onclick="triggerTestEvent()" role="button" tabindex="0">
               <div class="flex items-center gap-2 overflow-x-auto">
                 <span class="text-primary-container select-none">$</span>
-                <code class="text-surface-container-lowest tracking-tight" id="terminal-command">npx moelog test-event</code>
+                <code class="text-inverse-on-surface tracking-tight" id="terminal-command">npx moelog status</code>
               </div>
-              <button aria-label="Copy shell command" class="text-outline-variant hover:text-surface-container-lowest p-1 rounded transition-colors flex items-center" id="copy-btn" onclick="event.stopPropagation(); triggerTestEvent(true);" type="button">
+              <button aria-label="Copy shell command" class="text-secondary-fixed-dim hover:text-inverse-on-surface p-1 rounded transition-colors flex items-center" id="copy-btn" onclick="event.stopPropagation(); triggerTestEvent(true);" type="button">
                 <span class="material-symbols-outlined text-[16px]" id="copy-icon">content_copy</span>
-                <span class="font-label-sm text-label-sm ml-1 text-outline-variant" id="copy-label">COPY</span>
+                <span class="font-label-sm text-label-sm ml-1 text-secondary-fixed-dim" id="copy-label">COPY</span>
               </button>
             </div>
             <div class="mt-8 pt-4 border-t border-surface-container-highest grid grid-cols-3 gap-2 text-left">
@@ -133,64 +133,7 @@ import isotipoNegativo from "../image/brand/isotipo-negativo.svg";
     </div>
   </main>
 
-  <!-- 404 page keeps its own distinct footer -->
-  <footer class="w-full bg-inverse-surface text-inverse-on-surface border-t border-secondary">
-    <div class="max-w-7xl mx-auto px-6 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-8 mb-10">
-        <div class="md:col-span-2 space-y-3">
-          <div class="flex items-center gap-space-sm">
-            <img alt="Moe Corp Logo Mark" class="h-7 w-auto object-contain" src={isotipoNegativo.src} width={isotipoNegativo.width} height={isotipoNegativo.height} />
-            <span class="font-headline-md text-headline-md tracking-tight text-surface-container-lowest">MoeLog</span>
-          </div>
-          <p class="font-code-md text-code-md text-outline-variant">可観測性 · observability, self-hosted</p>
-          <p class="font-body-sm text-body-sm text-surface-dim max-w-sm">Deterministic telemetry pipelines engineered for industrial resilience, single-binary isolation, and absolute data sovereignty.</p>
-        </div>
-        <div>
-          <h4 class="font-label-md text-label-md text-surface-container-lowest uppercase tracking-wider mb-3">Navigation</h4>
-          <ul class="space-y-2">
-            <li><a class="font-code-md text-code-md text-outline-variant hover:text-surface-container-lowest transition-colors" href="/docs">Docs</a></li>
-            <li><a class="font-code-md text-code-md text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Packages</a></li>
-            <li><a class="font-code-md text-code-md text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Self-host</a></li>
-            <li><a class="font-code-md text-code-md text-outline-variant hover:text-surface-container-lowest transition-colors" href="/compare">Compare</a></li>
-            <li><a class="font-code-md text-code-md text-outline-variant hover:text-surface-container-lowest transition-colors" href="/project">Project</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-label-md text-label-md text-surface-container-lowest uppercase tracking-wider mb-3">System</h4>
-          <ul class="space-y-2">
-            <li><a class="font-code-md text-code-md text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Empty State Demo</a></li>
-            <li><a class="font-code-md text-code-md text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">404 Diagnostic</a></li>
-            <li><a class="font-code-md text-code-md text-outline-variant hover:text-surface-container-lowest transition-colors" href="https://github.com/Moe-Corp" rel="noopener noreferrer" target="_blank">GitHub Repository</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-label-md text-label-md text-surface-container-lowest uppercase tracking-wider mb-3">Seals &amp; Verification</h4>
-          <div class="flex flex-col gap-space-sm pt-1">
-            <div class="flex items-center gap-space-sm">
-              <div class="w-7 h-7 rounded-full border border-tertiary flex items-center justify-center text-tertiary-fixed font-label-sm text-label-sm">AGPL</div>
-              <span class="font-code-md text-code-md text-outline-variant">AGPL-3.0 License</span>
-            </div>
-            <div class="flex items-center gap-space-sm">
-              <div class="w-7 h-7 rounded-full border border-primary-container flex items-center justify-center text-primary-container font-label-sm text-label-sm">α0.2</div>
-              <span class="font-code-md text-code-md text-outline-variant">v0.0.2-alpha</span>
-            </div>
-            <div class="flex items-center gap-space-sm">
-              <div class="w-7 h-7 rounded-full border border-outline-variant flex items-center justify-center text-outline-variant font-label-sm text-label-sm">0-DP</div>
-              <span class="font-code-md text-code-md text-outline-variant">0 dependencies</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="pt-8 border-t border-secondary flex flex-col md:flex-row items-center justify-between gap-space-md">
-        <div class="font-code-md text-code-md text-outline-variant">© 2024 Moe Corp. Strictly deterministic telemetry. All rights reserved.</div>
-        <div class="flex items-center gap-space-md">
-          <span class="font-code-md text-code-md text-surface-dim">MLWP SPEC v1</span>
-          <div class="h-3 w-px bg-secondary"></div>
-          <span class="font-code-md text-code-md text-surface-dim">TOKYO / DISTRIBUTED</span>
-        </div>
-      </div>
-    </div>
-  </footer>
+  <Footer />
 </Layout>
 
 <style>
@@ -238,7 +181,7 @@ import isotipoNegativo from "../image/brand/isotipo-negativo.svg";
 <script is:inline>
   let isSimulating = false;
   function triggerTestEvent(isExplicitCopy) {
-    navigator.clipboard.writeText("npx moelog test-event");
+    navigator.clipboard.writeText("npx moelog status");
     const copyLabel = document.getElementById("copy-label");
     const copyIcon = document.getElementById("copy-icon");
     if (copyLabel) copyLabel.innerText = "COPIED";
