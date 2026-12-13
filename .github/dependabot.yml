@@ -1,0 +1,17 @@
+# Keeps the commit SHAs that pin every GitHub Action up to date, as in
+# MoeLog.js. Security updates for the site's dependencies need no config.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Leave a new release a week to be pulled or fixed before adopting it.
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
+

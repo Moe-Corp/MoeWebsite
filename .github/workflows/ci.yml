@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Actions are pinned to a full commit SHA, not a tag, as in MoeLog.js.
+
+# A new push to the same PR makes the previous run worthless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # Keep this name stable: a ruleset that requires this check does so by
+    # name, so renaming it would leave every PR waiting for a check that never
+    # arrives.
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.4
+
+      - run: bun install --frozen-lockfile
+
+      # `astro check` (types in the .astro pages and the TypeScript), then
+      # `astro build`. The deploy itself happens outside GitHub, on every merge
+      # to main; this only proves the site builds.
+      - run: bun run build
