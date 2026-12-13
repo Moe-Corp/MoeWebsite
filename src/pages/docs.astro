@@ -1,4 +1,5 @@
 ---
+import { Check, Copy, Pencil, Search } from "@lucide/astro";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 ---
@@ -13,7 +14,7 @@ import Header from "../components/Header.astro";
           <div class="relative w-full max-w-[680px] ml-0 lg:ml-[264px]">
             <div class="flex items-center justify-between w-full h-8 px-space-sm bg-surface-container-lowest rounded-[2px] shadow-sm">
               <div class="flex items-center gap-space-xs text-secondary">
-                <span class="material-symbols-outlined text-[16px]">search</span>
+                <Search size={16} class="shrink-0" />
                 <input class="bg-transparent text-on-surface font-body-md text-body-md placeholder:text-secondary focus:outline-none w-64" placeholder="Search the docs" type="text" />
               </div>
               <div class="flex items-center">
@@ -120,7 +121,7 @@ import Header from "../components/Header.astro";
                     <button class="tab-btn font-label-md text-label-md uppercase text-secondary-fixed-dim hover:text-inverse-on-surface" data-target="bun" type="button">bun</button>
                   </div>
                   <button class="flex items-center gap-1 text-secondary-fixed-dim hover:text-primary-container transition-colors" id="copy-install-btn" title="Copy to clipboard" type="button">
-                    <span class="material-symbols-outlined text-[15px]">content_copy</span>
+                    <Copy size={15} class="shrink-0" />
                     <span class="font-label-sm text-label-sm uppercase">copy</span>
                   </button>
                 </div>
@@ -137,7 +138,7 @@ import Header from "../components/Header.astro";
                 <div class="flex items-center justify-between px-space-md h-9 bg-inverse-surface">
                   <span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">app.ts</span>
                   <button class="flex items-center gap-1 text-secondary-fixed-dim hover:text-primary-container transition-colors" id="copy-init-btn" type="button">
-                    <span class="material-symbols-outlined text-[15px]">content_copy</span>
+                    <Copy size={15} class="shrink-0" />
                     <span class="font-label-sm text-label-sm uppercase">copy</span>
                   </button>
                 </div>
@@ -160,7 +161,7 @@ init({"{"}
                 <div class="flex items-center justify-between px-space-md h-9 bg-inverse-surface">
                   <span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">terminal</span>
                   <button class="flex items-center gap-1 text-secondary-fixed-dim hover:text-primary-container transition-colors" id="copy-sidecar-btn" type="button">
-                    <span class="material-symbols-outlined text-[15px]">content_copy</span>
+                    <Copy size={15} class="shrink-0" />
                     <span class="font-label-sm text-label-sm uppercase">copy</span>
                   </button>
                 </div>
@@ -176,7 +177,7 @@ init({"{"}
                 <div class="flex items-center justify-between px-space-md h-9 bg-inverse-surface">
                   <span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">simulate crash</span>
                   <button class="flex items-center gap-1 text-secondary-fixed-dim hover:text-primary-container transition-colors" id="copy-kill-btn" type="button">
-                    <span class="material-symbols-outlined text-[15px]">content_copy</span>
+                    <Copy size={15} class="shrink-0" />
                     <span class="font-label-sm text-label-sm uppercase">copy</span>
                   </button>
                 </div>
@@ -261,7 +262,7 @@ init({"{"}
               <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm font-code-md text-code-md text-secondary pt-space-xs">
                 <span>Updated for v0.1.0</span>
                 <a class="hover:text-on-surface transition-colors flex items-center gap-1" href="https://github.com/Moe-Corp/MoeWebsite/blob/main/src/pages/docs.astro" rel="noopener noreferrer" target="_blank">
-                  <span class="material-symbols-outlined text-[14px]">edit</span>
+                  <Pencil size={14} class="shrink-0" />
                   <span>Edit this page on GitHub</span>
                 </a>
               </div>
@@ -310,6 +311,7 @@ init({"{"}
       </div>
     </div>
   </footer>
+  <template id="check-icon"><Check size={15} class="shrink-0" /></template>
 </Layout>
 
 <script is:inline>
@@ -343,7 +345,7 @@ init({"{"}
       const text = textExtractor();
       navigator.clipboard.writeText(text).then(() => {
         const original = btn.innerHTML;
-        btn.innerHTML = `<span class="material-symbols-outlined text-[15px]">check</span><span class="font-label-sm text-label-sm uppercase text-primary-container">COPIED</span>`;
+        btn.innerHTML = `${document.getElementById("check-icon").innerHTML}<span class="font-label-sm text-label-sm uppercase text-primary-container">COPIED</span>`;
         setTimeout(() => {
           btn.innerHTML = original;
         }, 1800);

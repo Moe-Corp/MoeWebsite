@@ -1,4 +1,5 @@
 ---
+import { ArrowRight, Check, Copy } from "@lucide/astro";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -52,7 +53,7 @@ import Footer from "../components/Footer.astro";
                     <button class="hover:text-white pb-1" onclick="selectRuntime('bun', this)" type="button">bun</button>
                   </div>
                   <button class="font-code-md text-code-md text-[#8B8C8C] hover:text-[#FFE700] flex items-center gap-1 transition-all active:scale-95 py-0.5 px-1.5 rounded" id="copy-btn" onclick="copyInstallCmd()" type="button">
-                    <span class="material-symbols-outlined text-[14px]" id="copy-icon">content_copy</span>
+                    <Copy size={14} class="shrink-0" id="copy-icon" /><Check size={14} class="shrink-0 hidden" id="check-icon" />
                     <span id="copy-label">copy</span>
                   </button>
                 </div>
@@ -65,7 +66,7 @@ import Footer from "../components/Footer.astro";
               <div class="flex flex-wrap items-center gap-4 pt-2">
                 <a class="px-6 py-3 bg-[#FFE700] text-charcoal font-headline-sm text-headline-sm font-medium rounded-[4px] border border-charcoal hover:bg-[#F5D80D] active:translate-x-px active:translate-y-px transition-all flex items-center gap-2 group" href="/docs">
                   <span>Start in five minutes</span>
-                  <span class="material-symbols-outlined text-[16px] transition-transform group-hover:translate-x-0.5">arrow_forward</span>
+                  <ArrowRight size={16} class="shrink-0 transition-transform group-hover:translate-x-0.5" />
                 </a>
                 <a class="px-6 py-3 bg-transparent text-ink font-headline-sm text-headline-sm font-medium rounded-[4px] border border-ink hover:bg-ink/5 active:translate-x-px active:translate-y-px transition-all" href="https://github.com/Moe-Corp/MoeLog.js" rel="noreferrer" target="_blank">
                   View on GitHub
@@ -705,15 +706,18 @@ import Footer from "../components/Footer.astro";
     navigator.clipboard.writeText(current.cmd).then(() => {
       const btn = document.getElementById("copy-btn");
       const icon = document.getElementById("copy-icon");
+      const check = document.getElementById("check-icon");
       const label = document.getElementById("copy-label");
 
-      if (btn && icon && label) {
-        icon.textContent = "check";
+      if (btn && icon && check && label) {
+        icon.classList.add("hidden");
+        check.classList.remove("hidden");
         label.textContent = "copied";
         btn.classList.add("text-[#FFE700]");
 
         setTimeout(() => {
-          icon.textContent = "content_copy";
+          icon.classList.remove("hidden");
+          check.classList.add("hidden");
           label.textContent = "copy";
           btn.classList.remove("text-[#FFE700]");
         }, 2000);

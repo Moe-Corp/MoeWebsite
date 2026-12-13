@@ -177,13 +177,6 @@
   display: none;
 }
 
-.material-symbols-outlined {
-  font-family: "Material Symbols Outlined";
-  font-weight: normal;
-  font-style: normal;
-  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
-}
-
 /*
   Dark theme. The Stitch design only defined a light palette, so this one is
   built from the brand manual: warm charcoal surfaces, the manual's grays for

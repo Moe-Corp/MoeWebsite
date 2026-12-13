@@ -1,4 +1,5 @@
 ---
+import { Contrast, Menu, Star } from "@lucide/astro";
 import isotipo from "../image/brand/isotipo.svg";
 import isotipoNegativo from "../image/brand/isotipo-negativo.svg";
 
@@ -46,17 +47,17 @@ const inactiveClasses =
     </nav>
     <div class="flex items-center gap-space-sm md:gap-space-md shrink-0">
       <button id="theme-toggle" aria-label="Toggle System Theme" class="hidden sm:flex w-8 h-8 items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
-        <span class="material-symbols-outlined text-[20px]">contrast</span>
+        <Contrast size={20} class="shrink-0" />
       </button>
       <a class="hidden sm:flex items-center gap-space-xs px-space-sm py-1 border border-surface-container-highest rounded-lg font-code-md text-code-md text-on-surface hover:bg-surface-container transition-colors" href="https://github.com/Moe-Corp/MoeLog.js" rel="noopener noreferrer" target="_blank">
-        <span class="material-symbols-outlined text-[16px]">star</span>
+        <Star size={16} class="shrink-0" />
         <span>GitHub</span>
       </a>
       <a class="px-space-sm md:px-space-md py-1.5 bg-primary-container text-on-primary-fixed font-headline-sm text-headline-sm rounded-lg border border-on-surface hover:bg-primary-fixed-dim transition-transform active:translate-x-px active:translate-y-px whitespace-nowrap" href="/docs">
         Quickstart
       </a>
       <button id="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden w-8 h-8 flex items-center justify-center text-on-surface shrink-0" type="button">
-        <span class="material-symbols-outlined text-[22px]">menu</span>
+        <Menu size={22} class="shrink-0" />
       </button>
     </div>
   </div>
@@ -75,11 +76,11 @@ const inactiveClasses =
     ))}
     <div class="flex items-center justify-between px-4 py-3">
       <button id="theme-toggle-mobile" aria-label="Toggle System Theme" class="flex items-center gap-2 text-on-surface-variant" type="button">
-        <span class="material-symbols-outlined text-[20px]">contrast</span>
+        <Contrast size={20} class="shrink-0" />
         <span class="font-label-md text-label-md">Theme</span>
       </button>
       <a class="flex items-center gap-space-xs px-space-sm py-1 border border-surface-container-highest rounded-lg font-code-md text-code-md text-on-surface" href="https://github.com/Moe-Corp/MoeLog.js" rel="noopener noreferrer" target="_blank">
-        <span class="material-symbols-outlined text-[16px]">star</span>
+        <Star size={16} class="shrink-0" />
         <span>GitHub</span>
       </a>
     </div>

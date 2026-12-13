@@ -1,4 +1,5 @@
 ---
+import { ArrowRight, Check, Copy, Search } from "@lucide/astro";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -54,11 +55,11 @@ import Footer from "../components/Footer.astro";
           <div class="flex flex-wrap items-center justify-center gap-4 mt-8">
             <a class="inline-flex items-center justify-center px-6 py-3.5 bg-primary-container text-on-primary-fixed font-headline-sm text-headline-sm rounded-lg hover:bg-primary-fixed-dim hover:translate-x-0.5 active:translate-x-px active:translate-y-px transition-all duration-150 border border-on-surface group" href="/">
               <span>Back to the home page</span>
-              <span class="material-symbols-outlined text-[16px] ml-1 transition-transform group-hover:translate-x-0.5">arrow_forward</span>
+              <ArrowRight size={16} class="shrink-0 ml-1 transition-transform group-hover:translate-x-0.5" />
             </a>
             <a class="inline-flex items-center justify-center px-6 py-3.5 bg-surface-container-lowest text-on-surface font-headline-sm text-headline-sm rounded-lg hover:bg-surface-container-low hover:translate-x-0.5 active:translate-x-px active:translate-y-px transition-all duration-150 border border-surface-container-highest group" href="/docs">
               <span>Search the docs</span>
-              <span class="material-symbols-outlined text-[16px] ml-1 text-secondary transition-transform group-hover:translate-x-0.5">search</span>
+              <Search size={16} class="shrink-0 ml-1 text-secondary transition-transform group-hover:translate-x-0.5" />
             </a>
           </div>
           <div class="mt-12 flex items-center gap-6 font-code-md text-code-md text-secondary border-t border-surface-container-highest pt-4 w-full max-w-md justify-between">
@@ -103,7 +104,7 @@ import Footer from "../components/Footer.astro";
                 <code class="text-inverse-on-surface tracking-tight" id="terminal-command">npx moelog status</code>
               </div>
               <button aria-label="Copy shell command" class="text-secondary-fixed-dim hover:text-inverse-on-surface p-1 rounded transition-colors flex items-center" id="copy-btn" onclick="event.stopPropagation(); triggerTestEvent(true);" type="button">
-                <span class="material-symbols-outlined text-[16px]" id="copy-icon">content_copy</span>
+                <Copy size={16} class="shrink-0" id="copy-icon" /><Check size={16} class="shrink-0 hidden" id="check-icon" />
                 <span class="font-label-sm text-label-sm ml-1 text-secondary-fixed-dim" id="copy-label">COPY</span>
               </button>
             </div>
@@ -184,12 +185,15 @@ import Footer from "../components/Footer.astro";
     navigator.clipboard.writeText("npx moelog status");
     const copyLabel = document.getElementById("copy-label");
     const copyIcon = document.getElementById("copy-icon");
+    const checkIcon = document.getElementById("check-icon");
     if (copyLabel) copyLabel.innerText = "COPIED";
-    if (copyIcon) copyIcon.innerText = "check";
+    copyIcon?.classList.add("hidden");
+    checkIcon?.classList.remove("hidden");
 
     setTimeout(() => {
       if (copyLabel) copyLabel.innerText = "COPY";
-      if (copyIcon) copyIcon.innerText = "content_copy";
+      copyIcon?.classList.remove("hidden");
+      checkIcon?.classList.add("hidden");
     }, 2200);
 
     if (isSimulating) return;
