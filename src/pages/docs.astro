@@ -2,6 +2,19 @@
 import { Check, Copy, Pencil, Search } from "@lucide/astro";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
+import { Code } from "astro:components";
+import { moelogDark } from "../themes/moelog";
+
+// Highlighted with the MoeLog code colors; the copy button copies the same text.
+const initSnippet = `import { init } from '@moecorp/moelog-bun'; // or '@moecorp/moelog-node'
+
+init({
+  app: 'checkout-api',
+  release: '1.4.2',
+  env: 'production',
+  server: 'http://localhost:3000', // or MOELOG_SERVER
+  key: 'mlk_pub_dev',              // or MOELOG_KEY
+});`;
 ---
 
 <Layout title="MoeLog Documentation" description="Five minutes: install the SDK, run your app, kill it on purpose, and watch the alert arrive.">
@@ -137,20 +150,12 @@ import Header from "../components/Header.astro";
               <div class="flex flex-col w-full bg-inverse-surface rounded-[2px] shadow-md overflow-hidden text-inverse-on-surface">
                 <div class="flex items-center justify-between px-space-md h-9 bg-inverse-surface">
                   <span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-wider">index.ts</span>
-                  <button class="flex items-center gap-1 text-secondary-fixed-dim hover:text-primary-container transition-colors" id="copy-init-btn" type="button">
+                  <button class="flex items-center gap-1 text-secondary-fixed-dim hover:text-primary-container transition-colors" id="copy-init-btn" data-copy={initSnippet} type="button">
                     <Copy size={15} class="shrink-0" />
                     <span class="font-label-sm text-label-sm uppercase">copy</span>
                   </button>
                 </div>
-                <pre class="p-space-md font-code-md text-[14px] leading-[1.65] text-inverse-on-surface overflow-x-auto leading-relaxed"><code><span class="text-secondary-fixed-dim">import</span> {"{"} init {"}"} <span class="text-secondary-fixed-dim">from</span> <span class="text-tertiary-container">'@moecorp/moelog-bun'</span>; <span class="text-secondary-fixed-dim">// or '@moecorp/moelog-node'</span>
-
-init({"{"}
-  app: <span class="text-tertiary-container">'checkout-api'</span>,
-  release: <span class="text-tertiary-container">'1.4.2'</span>,
-  env: <span class="text-tertiary-container">'production'</span>,
-  server: <span class="text-tertiary-container">'http://localhost:3000'</span>, <span class="text-secondary-fixed-dim">// or MOELOG_SERVER</span>
-  key: <span class="text-tertiary-container">'mlk_pub_dev'</span>,              <span class="text-secondary-fixed-dim">// or MOELOG_KEY</span>
-{"}"});</code></pre>
+                <div class="code-panel"><Code code={initSnippet} lang="ts" theme={moelogDark} /></div>
               </div>
             </section>
 
@@ -165,7 +170,7 @@ init({"{"}
                     <span class="font-label-sm text-label-sm uppercase">copy</span>
                   </button>
                 </div>
-                <div class="p-space-md font-code-md text-[14px] leading-[1.65] text-inverse-on-surface overflow-x-auto select-all">bun run index.ts &amp;&amp; bunx moelog status</div>
+                <div class="code-panel"><Code code="bun run index.ts && bunx moelog status" lang="sh" theme={moelogDark} /></div>
               </div>
               <p class="font-body-lg text-body-lg text-secondary">There is nothing else to start: the first <code class="font-code-md text-code-md">init()</code> launches the sidecar detached, and it shuts itself down 120 seconds after the last client disconnects. <code class="font-code-md text-code-md">moelog status</code> shows it and its upload queue.</p>
             </section>
@@ -181,7 +186,7 @@ init({"{"}
                     <span class="font-label-sm text-label-sm uppercase">copy</span>
                   </button>
                 </div>
-                <div class="p-space-md font-code-md text-[14px] leading-[1.65] text-inverse-on-surface overflow-x-auto select-all">kill -9 $(pgrep -f my-app)</div>
+                <div class="code-panel"><Code code="kill -9 $(pgrep -f my-app)" lang="sh" theme={moelogDark} /></div>
               </div>
               <div class="w-full bg-surface-container-lowest rounded-[4px] shadow-sm overflow-hidden mt-space-xs">
                 <div class="p-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
@@ -356,8 +361,7 @@ init({"{"}
   attachCopy("copy-install-btn", () => (snippetEl ? snippetEl.innerText.trim() : ""));
   attachCopy(
     "copy-init-btn",
-    () =>
-      `import { init } from '@moecorp/moelog-bun';\n\ninit({\n  app: 'checkout-api',\n  release: '1.4.2',\n  env: 'production',\n  server: 'http://localhost:3000',\n  key: 'mlk_pub_dev',\n});`
+    () => document.getElementById("copy-init-btn").dataset.copy
   );
   attachCopy("copy-sidecar-btn", () => "bun run index.ts && bunx moelog status");
   attachCopy("copy-kill-btn", () => "kill -9 $(pgrep -f my-app)");

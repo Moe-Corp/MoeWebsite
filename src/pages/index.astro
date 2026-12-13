@@ -1,5 +1,7 @@
 ---
 import { ArrowRight, Check, Copy } from "@lucide/astro";
+import { Code } from "astro:components";
+import { moelogDark } from "../themes/moelog";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -86,13 +88,13 @@ import Footer from "../components/Footer.astro";
                     <span class="font-label-sm text-label-sm text-[#8B8C8C]">UNIX_SOCKET</span>
                   </div>
                 </div>
-                <div class="p-4 font-code-md text-[13px] leading-relaxed text-[#FFFFFF] overflow-x-auto font-mono min-h-[160px] flex flex-col justify-between" id="terminal-log-content">
+                <div class="p-4 font-code-md text-[13px] leading-relaxed text-syntax-punctuation overflow-x-auto font-mono min-h-[160px] flex flex-col justify-between" id="terminal-log-content">
                   <div id="ndjson-trace">
-                    <div>{"{"}<span class="text-[#85D2E5]">"type"</span>:<span class="text-[#FFE700]">"app.crashed"</span>,<span class="text-[#85D2E5]">"app"</span>:<span class="text-[#cbc5c3]">"checkout-api"</span>,</div>
-                    <div class="pl-2"><span class="text-[#85D2E5]">"runtime"</span>:<span class="text-[#cbc5c3]">"bun@1.4.4"</span>,<span class="text-[#85D2E5]">"release"</span>:<span class="text-[#cbc5c3]">"1.4.2"</span>,</div>
-                    <div class="pl-2"><span class="text-[#85D2E5]">"pid"</span>:<span class="text-[#cbc5c3]">48211</span>,<span class="text-[#85D2E5]">"signal"</span>:<span class="text-[#FFE700]">"SIGKILL"</span>,</div>
-                    <div class="pl-2"><span class="text-[#85D2E5]">"last_heartbeat_ms_ago"</span>:<span class="text-[#cbc5c3]">1840</span>,</div>
-                    <div class="pl-2"><span class="text-[#85D2E5]">"fingerprint"</span>:<span class="text-[#85D2E5]">"a7f3c901"</span>{"}"}</div>
+                    <div>{"{"}<span class="text-syntax-property">"type"</span>:<span class="text-syntax-string">"app.crashed"</span>,<span class="text-syntax-property">"app"</span>:<span class="text-syntax-string">"checkout-api"</span>,</div>
+                    <div class="pl-2"><span class="text-syntax-property">"runtime"</span>:<span class="text-syntax-string">"bun@1.4.4"</span>,<span class="text-syntax-property">"release"</span>:<span class="text-syntax-string">"1.4.2"</span>,</div>
+                    <div class="pl-2"><span class="text-syntax-property">"pid"</span>:<span class="text-syntax-number">48211</span>,<span class="text-syntax-property">"signal"</span>:<span class="text-syntax-string">"SIGKILL"</span>,</div>
+                    <div class="pl-2"><span class="text-syntax-property">"last_heartbeat_ms_ago"</span>:<span class="text-syntax-number">1840</span>,</div>
+                    <div class="pl-2"><span class="text-syntax-property">"fingerprint"</span>:<span class="text-syntax-string">"a7f3c901"</span>{"}"}</div>
                   </div>
                   <div class="pt-2 text-xs text-[#8B8C8C] flex items-center justify-between border-t border-white/5 mt-2">
                     <span class="flex items-center gap-1.5"><span class="text-[#FFE700]">›</span> <span id="terminal-stream-msg">stream reading /var/run/moelog.sock</span><span class="anim-terminal-cursor"></span></span>
@@ -411,8 +413,8 @@ import Footer from "../components/Footer.astro";
                   <span class="font-headline-sm text-headline-sm font-bold text-[#FFE700] bg-[#2D2A29] w-6 h-6 flex items-center justify-center rounded-[2px]">1</span>
                   <span class="font-headline-sm text-headline-sm text-ink font-bold">Clone the server</span>
                 </div>
-                <div class="bg-[#2D2A29] p-3 rounded-[2px] text-white font-code-md text-code-md overflow-x-auto technical-card-hover">
-                  <code>git clone https://github.com/Moe-Corp/MoeLog.server</code>
+                <div class="code-panel bg-[#2D2A29] rounded-[2px] overflow-x-auto technical-card-hover">
+                  <Code code="git clone https://github.com/Moe-Corp/MoeLog.server" lang="sh" theme={moelogDark} />
                 </div>
               </div>
               <div class="flex flex-col space-y-2">
@@ -420,8 +422,8 @@ import Footer from "../components/Footer.astro";
                   <span class="font-headline-sm text-headline-sm font-bold text-[#FFE700] bg-[#2D2A29] w-6 h-6 flex items-center justify-center rounded-[2px]">2</span>
                   <span class="font-headline-sm text-headline-sm text-ink font-bold">Set the admin password</span>
                 </div>
-                <div class="bg-[#2D2A29] p-3 rounded-[2px] text-white font-code-md text-code-md overflow-x-auto technical-card-hover">
-                  <code>export MOELOG_ADMIN_PASSWORD=…</code>
+                <div class="code-panel bg-[#2D2A29] rounded-[2px] overflow-x-auto technical-card-hover">
+                  <Code code="export MOELOG_ADMIN_PASSWORD=…" lang="sh" theme={moelogDark} />
                 </div>
               </div>
               <div class="flex flex-col space-y-2">
@@ -429,8 +431,8 @@ import Footer from "../components/Footer.astro";
                   <span class="font-headline-sm text-headline-sm font-bold text-[#FFE700] bg-[#2D2A29] w-6 h-6 flex items-center justify-center rounded-[2px]">3</span>
                   <span class="font-headline-sm text-headline-sm text-ink font-bold">Start it</span>
                 </div>
-                <div class="bg-[#2D2A29] p-3 rounded-[2px] text-white font-code-md text-code-md overflow-x-auto technical-card-hover">
-                  <code>docker compose up -d   # Postgres, API on :3000, dashboard on :5174</code>
+                <div class="code-panel bg-[#2D2A29] rounded-[2px] overflow-x-auto technical-card-hover">
+                  <Code code="docker compose up -d   # Postgres, API on :3000, dashboard on :5174" lang="sh" theme={moelogDark} />
                 </div>
               </div>
             </div>
@@ -638,11 +640,11 @@ import Footer from "../components/Footer.astro";
     container.className = "new-log-entry";
 
     container.innerHTML = `
-      <div>{<span class="text-[#85D2E5]">"type"</span>:<span class="text-[#FFE700]">"${trace.type}"</span>,<span class="text-[#85D2E5]">"app"</span>:<span class="text-[#cbc5c3]">"${trace.app}"</span>,</div>
-      <div class="pl-2"><span class="text-[#85D2E5]">"runtime"</span>:<span class="text-[#cbc5c3]">"${trace.runtime}"</span>,<span class="text-[#85D2E5]">"release"</span>:<span class="text-[#cbc5c3]">"${trace.release}"</span>,</div>
-      <div class="pl-2"><span class="text-[#85D2E5]">"pid"</span>:<span class="text-[#cbc5c3]">${trace.pid}</span>,<span class="text-[#85D2E5]">"signal"</span>:<span class="text-[#FFE700]">"${trace.signal}"</span>,</div>
-      <div class="pl-2"><span class="text-[#85D2E5]">"last_heartbeat_ms_ago"</span>:<span class="text-[#cbc5c3]">${trace.heartbeat}</span>,</div>
-      <div class="pl-2"><span class="text-[#85D2E5]">"fingerprint"</span>:<span class="text-[#85D2E5]">"${trace.fingerprint}"</span>}</div>
+      <div>{<span class="text-syntax-property">"type"</span>:<span class="text-syntax-string">"${trace.type}"</span>,<span class="text-syntax-property">"app"</span>:<span class="text-syntax-string">"${trace.app}"</span>,</div>
+      <div class="pl-2"><span class="text-syntax-property">"runtime"</span>:<span class="text-syntax-string">"${trace.runtime}"</span>,<span class="text-syntax-property">"release"</span>:<span class="text-syntax-string">"${trace.release}"</span>,</div>
+      <div class="pl-2"><span class="text-syntax-property">"pid"</span>:<span class="text-syntax-number">${trace.pid}</span>,<span class="text-syntax-property">"signal"</span>:<span class="text-syntax-string">"${trace.signal}"</span>,</div>
+      <div class="pl-2"><span class="text-syntax-property">"last_heartbeat_ms_ago"</span>:<span class="text-syntax-number">${trace.heartbeat}</span>,</div>
+      <div class="pl-2"><span class="text-syntax-property">"fingerprint"</span>:<span class="text-syntax-string">"${trace.fingerprint}"</span>}</div>
     `;
 
     setTimeout(() => {

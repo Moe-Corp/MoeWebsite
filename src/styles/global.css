@@ -63,6 +63,19 @@
   --color-muted: #8b8c8c;
   --color-accent-ink: #6a5f00;
 
+  /* Code colors. Code panels are charcoal in both themes, so these do not
+     change in dark mode. They mirror src/themes/moelog-dark.json, which Shiki
+     uses for Markdown and <Code>; keep the two in step. */
+  --color-syntax-fg: #f1f1f0;
+  --color-syntax-comment: #8b8c8c;
+  --color-syntax-keyword: #ffe700;
+  --color-syntax-string: #a4cf58;
+  --color-syntax-number: #f8951d;
+  --color-syntax-function: #01a7e1;
+  --color-syntax-type: #d69894;
+  --color-syntax-property: #bfbfc0;
+  --color-syntax-punctuation: #bfbfc0;
+
   /* Border radius */
   --radius-DEFAULT: 0.125rem;
   --radius-lg: 0.25rem;
@@ -309,6 +322,15 @@
   padding: 0.1em 0.35em;
   border-radius: 2px;
   background: var(--color-surface-container-high);
+}
+/* <Code> blocks inside the docs' charcoal panels. */
+.code-panel pre {
+  font-family: var(--font-code-md);
+  font-size: 14px;
+  line-height: 1.65;
+  padding: var(--spacing-space-md, 1rem);
+  overflow-x: auto;
+  background-color: transparent !important;
 }
 /* Code blocks: Shiki colours the tokens; the panel is the brand charcoal in both themes. */
 .prose-moelog pre {
